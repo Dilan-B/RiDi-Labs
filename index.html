@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RIDI Labs</title>
-<meta name="description" content="RIDI Labs is an independent app studio in Livingston, New Jersey, making Drift and FTC ScoutPro for iPhone.">
+<title>RiDi Labs</title>
+<meta name="description" content="RiDi Labs is an independent app studio making Drift and FTC ScoutPro for iPhone, and Swarm for Mac and Windows.">
 <meta name="theme-color" content="#FBFBFD">
-<meta property="og:title" content="RIDI Labs">
-<meta property="og:description" content="Apps that earn their place on your phone. Makers of Drift and FTC ScoutPro.">
+<meta property="og:title" content="RiDi Labs">
+<meta property="og:description" content="Apps that earn their place on your phone. Makers of Drift, FTC ScoutPro and Swarm.">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/ridi-brandmark.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/ridi-brandmark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -18,11 +19,11 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "RIDI LABS LLC",
-  "alternateName": "RIDI Labs",
-  "address": { "@type": "PostalAddress", "addressLocality": "Livingston", "addressRegion": "NJ", "addressCountry": "US" },
+  "alternateName": "RiDi Labs",
   "owns": [
     { "@type": "MobileApplication", "name": "Drift", "operatingSystem": "iOS", "url": "https://apps.apple.com/app/drift-screentime/id6778215875" },
-    { "@type": "MobileApplication", "name": "FTC ScoutPro", "operatingSystem": "iOS", "url": "https://apps.apple.com/us/app/ftc-scoutpro/id6801299833" }
+    { "@type": "MobileApplication", "name": "FTC ScoutPro", "operatingSystem": "iOS", "url": "https://apps.apple.com/us/app/ftc-scoutpro/id6801299833" },
+    { "@type": "SoftwareApplication", "name": "Swarm", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS 13+, Windows 10+", "url": "https://token-party.riaan-sanghanialt.workers.dev" }
   ]
 }
 </script>
@@ -64,16 +65,15 @@
   .nav.dark { background: rgba(0,0,0,.6); border-bottom-color: rgba(255,255,255,.08); color: var(--dark-ink); }
   .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
   .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; letter-spacing: -.02em; }
-  .brand svg { width: 22px; height: 22px; }
-  .brand .mark-bg { fill: currentColor; }
-  .nav.dark .brand .mark-bg { fill: #F5F5F7; }
+  .brand img { width: 30px; height: 30px; object-fit: contain; flex-shrink: 0; }
   .nav-links { display: flex; gap: 32px; font-size: 13px; }
   .nav-links a { opacity: .78; transition: opacity .2s; }
   .nav-links a:hover { opacity: 1; }
 
   /* ---------- Reveal ---------- */
-  .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-  .rv.in { opacity: 1; transform: none; }
+  .rv { opacity: 1; transform: none; }
+  .motion-ready .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .motion-ready .rv.in { opacity: 1; transform: none; }
   .rv.d1 { transition-delay: .08s; } .rv.d2 { transition-delay: .16s; } .rv.d3 { transition-delay: .24s; }
 
   /* ---------- Hero ---------- */
@@ -85,7 +85,7 @@
   .aurora .a3 { width: 30vw; height: 30vw; left: 40%; top: 45%; background: radial-gradient(circle, rgba(90,200,250,.22), transparent 65%); animation-delay: -12s; }
   @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(4vw,-3vw) scale(1.08); } 66% { transform: translate(-3vw,2vw) scale(.95); } }
   .hero > *:not(.aurora) { position: relative; z-index: 1; }
-  .hero .kicker { font-size: 17px; font-weight: 600; color: var(--ink-2); margin-bottom: 14px; }
+  .hero-logo { width: 144px; height: 144px; object-fit: contain; margin-bottom: 20px; }
   .hero h1 { font-size: clamp(48px, 8.2vw, 104px); line-height: 1.02; font-weight: 700; letter-spacing: -.045em; text-align: center; max-width: 11.5ch; }
   .hero h1 em.s { font-size: 1.08em; letter-spacing: -.02em; }
   .hero p.sub { font-size: clamp(19px, 2vw, 24px); color: var(--ink-2); text-align: center; max-width: 560px; margin: 26px auto 0; line-height: 1.35; letter-spacing: -.015em; }
@@ -104,7 +104,7 @@
   @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
 
   /* ---------- Phone scenes ---------- */
-  .pscene { position: relative; height: 420vh; background: var(--bg); }
+  .pscene { position: relative; height: 200vh; background: var(--bg); overflow-anchor: none; }
   .ps-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; perspective: 1800px; }
   .ps-cap { position: absolute; z-index: 2; will-change: opacity, transform; }
   .ps-cap .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: var(--ink-2); margin-bottom: 16px; }
@@ -114,6 +114,12 @@
   .ps-line h2 { font-size: clamp(40px, 5.6vw, 76px); line-height: 1.03; font-weight: 700; letter-spacing: -.045em; }
   .ps-line p { font-size: clamp(18px, 1.8vw, 22px); color: var(--ink-2); margin-top: 18px; max-width: 420px; line-height: 1.4; letter-spacing: -.015em; }
   .ps-phone { position: absolute; left: 50%; top: 50%; padding: var(--bz); border-radius: var(--pr); background: #1C1C1E; box-shadow: inset 0 0 0 1.5px #3A3A3C, 0 0 0 1px #0A0A0A, 0 60px 120px -40px rgba(0,0,0,.45); will-change: transform; }
+  /* Once the dive finishes, use a flat background instead of retaining the enlarged 3D phone. */
+  .pscene.finished[data-app="drift"] .ps-sticky { background: #0B140F; }
+  .pscene.finished[data-app="scout"] .ps-sticky { background: #000; }
+  .pscene.finished .ps-sticky { perspective: none; }
+  .pscene.finished .ps-phone, .pscene.finished .ps-cap { display: none; }
+  .pscene.finished [style], .pscene.finished .ps-after { will-change: auto; }
   .ps-screen { position: relative; width: var(--sw); height: var(--sh); border-radius: var(--sr); overflow: hidden; background: #000; font-size: var(--u); color: #fff; isolation: isolate; line-height: 1.2; letter-spacing: -.01em; }
   .ps-island { position: absolute; top: .6em; left: 50%; width: 5.6em; height: 1.65em; margin-left: -2.8em; border-radius: 1em; background: #000; z-index: 20; }
   .ps-status { position: absolute; top: 0; left: 0; right: 0; height: 3.4em; padding: 0 2.1em 0 2.4em; display: flex; align-items: center; justify-content: space-between; font-size: .8em; font-weight: 600; z-index: 15; }
@@ -139,7 +145,12 @@
   .ps-after { position: absolute; inset: 0; z-index: 3; display: flex; align-items: flex-end; justify-content: center; padding: 0 24px 50vh; opacity: 0; pointer-events: none; will-change: opacity, transform; }
   .ps-after .head { margin: 0 auto; color: var(--dark-ink); }
   /* The section after a scene slides up over the filled screen, so content follows the dive with no blank gap */
-  .pscene + section { position: relative; z-index: 1; margin-top: -42vh; }
+  .pscene + section { position: relative; z-index: 1; margin-top: -42vh; overflow-anchor: none; }
+  html:not(.motion-ready) .pscene, html:not(.motion-ready) .ps-sticky { height: auto; }
+  html:not(.motion-ready) .ps-phone, html:not(.motion-ready) .ps-cap { display: none; }
+  html:not(.motion-ready) .ps-after { position: relative; opacity: 1; padding: 100px 24px 70px; background: #000; }
+  html:not(.motion-ready) .drift-after { background: #0B140F; }
+  html:not(.motion-ready) .pscene + section { margin-top: 0; }
   .drift-after .eyebrow { color: var(--drift); }
   .drift-after .head p { color: #9FB0A4; }
   .scout-after .eyebrow { color: var(--flame); }
@@ -249,16 +260,26 @@
 
   /* Siri card */
   .wave { display: flex; align-items: center; gap: 5px; height: 48px; margin-top: 26px; }
-  .wave i { display: block; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--drift-2), var(--drift)); animation: wv 1.2s ease-in-out infinite; }
+  .wave i { display: block; height: 44px; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--drift-2), var(--drift)); animation: wv 1.2s ease-in-out infinite; }
   .wave i:nth-child(odd) { animation-duration: .9s; }
   .wave i:nth-child(3n) { animation-duration: 1.5s; }
-  @keyframes wv { 0%,100% { height: 10px; } 50% { height: 44px; } }
+  @keyframes wv { 0%,100% { transform: scaleY(.2273); } 50% { transform: scaleY(1); } }
   .quote { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.15; color: #E6EEDF; margin-top: 18px; letter-spacing: -.01em; }
 
   /* Price card */
   .price-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
   .big-price { font-size: clamp(56px, 7vw, 84px); font-weight: 700; letter-spacing: -.06em; line-height: 1; color: var(--drift); }
   .big-price span { font-size: .3em; letter-spacing: -.02em; color: #9FB0A4; font-weight: 500; margin-left: 4px; }
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin: 28px 0 32px; }
+  .plan + .plan { border-left: 1px solid rgba(201,221,168,.15); padding-left: 32px; }
+  .plan .big-price { font-size: clamp(42px, 5vw, 64px); margin-top: 20px; }
+  .plan .annual { color: var(--drift); font-weight: 600; }
+  .plan .plan-note { font-size: 14px; }
+  .pricing-cta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  @media (max-width: 640px) {
+    .plans { grid-template-columns: 1fr; }
+    .plan + .plan { border-left: 0; border-top: 1px solid rgba(201,221,168,.15); padding: 28px 0 0; }
+  }
   .store { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px 12px 18px; border-radius: 14px; background: #F5F5F7; color: #000; transition: transform .2s var(--ease); }
   .store:hover { transform: translateY(-2px); }
   .store svg { width: 22px; height: 22px; }
@@ -309,14 +330,81 @@
   .scout-cta { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 80px; text-align: center; }
   .fine { font-size: 12px; color: #6E6E73; max-width: 620px; line-height: 1.5; }
 
+  /* ---------- Swarm ---------- */
+  @font-face { font-family: Anybody; src: url(assets/anybody.woff2) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+  .swarm-sec { --sw-hot: #FF5733; --sw-ink: #171717; --sw-paper: #F4F1E8; --sw-soft: #AAA79F; background: var(--sw-ink); color: var(--sw-paper); padding: 150px 0 160px; }
+  .swarm-sec .eyebrow, .swarm-sec .card .label, .swarm-sec .link { color: var(--sw-hot); }
+  .swarm-sec .head p, .swarm-sec .card p { color: var(--sw-soft); }
+  .swarm-sec .card { background: #222221; border: 1px solid rgba(244,241,232,.06); }
+  .swarm-sec :focus-visible { outline: 3px solid var(--sw-paper); outline-offset: 3px; }
+  .sw-big { font-family: Anybody, "Arial Narrow", var(--sans); font-stretch: 60%; font-weight: 900; line-height: .9; letter-spacing: .012em; font-variant-numeric: tabular-nums; }
+
+  /* The app window: black on your own, orange in a live session */
+  .sw-switch { display: flex; width: fit-content; margin: 0 auto 28px; padding: 4px; border-radius: 980px; background: rgba(244,241,232,.08); }
+  .sw-switch button { font: 600 15px/1 var(--sans); letter-spacing: -.01em; color: var(--sw-paper); background: none; border: 0; border-radius: 980px; padding: 13px 20px; cursor: pointer; transition: background .3s, color .3s; }
+  .sw-switch button[aria-pressed="true"] { background: var(--sw-paper); color: var(--sw-ink); }
+  .sw-win { max-width: 900px; margin: 0 auto 110px; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(244,241,232,.16), 0 60px 120px -40px rgba(0,0,0,.9); }
+  .sw-title { display: flex; gap: 8px; padding: 14px 16px; background: #262626; }
+  .sw-title i { width: 12px; height: 12px; border-radius: 50%; background: #4A4A4A; }
+  .sw-views { display: grid; }
+  .sw-view { grid-area: 1 / 1; min-width: 0; padding: clamp(24px, 4.4vw, 48px); display: grid; gap: clamp(28px, 5vw, 56px); align-items: center; }
+  .sw-solo { background: var(--sw-ink); }
+  .sw-live { background: var(--sw-hot); color: var(--sw-ink); grid-template-columns: 1.1fr 1fr; clip-path: inset(100% 0 0 0); visibility: hidden; transition: clip-path .7s cubic-bezier(.5,0,.1,1), visibility 0s .7s; }
+  .sw-win.is-live .sw-live { clip-path: inset(0); visibility: visible; transition-delay: 0s; }
+  .sw-view .k { font-size: 17px; font-weight: 600; }
+  .sw-view .sw-big { font-size: clamp(64px, 10vw, 112px); margin: 10px 0 16px; }
+  .sw-view .d { font-size: 17px; }
+  .sw-bars { display: flex; align-items: flex-end; gap: 2px; height: 130px; margin-top: 30px; border-bottom: 4px solid currentColor; }
+  .sw-bars i { flex: 1; min-width: 0; background: currentColor; }
+  .sw-bars i.hot { background: var(--sw-hot); }
+  .sw-bars i.now { background: var(--sw-paper); }
+  .sw-bars i.off { opacity: .22; }
+  .sw-axis { display: flex; justify-content: space-between; font-size: 13px; margin-top: 8px; opacity: .8; }
+  .sw-table { width: 100%; border-collapse: collapse; font-size: 17px; font-variant-numeric: tabular-nums; }
+  .sw-table th { font-size: 14px; font-weight: 500; text-align: right; vertical-align: bottom; padding: 0 0 14px 12px; }
+  .sw-table th:first-child { font-size: 19px; line-height: 1.2; font-weight: 700; text-align: left; padding-left: 0; }
+  .sw-table td { border-top: 1px solid #C93C1C; padding: 15px 0; text-align: right; }
+  .sw-table td:first-child { text-align: left; }
+  .sw-table td:first-child span { display: inline-block; width: 26px; }
+  .sw-table tr.me td { font-weight: 700; }
+
+  .sw-eff { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; margin-top: 26px; }
+  .sw-eff .sw-big { font-size: clamp(96px, 12vw, 148px); min-width: 1.15em; color: var(--sw-hot); }
+  .sw-eff label { display: block; font-size: 15px; color: var(--sw-soft); margin-bottom: 14px; }
+  .sw-eff output { color: var(--sw-paper); font-weight: 700; }
+  .sw-eff input { width: 100%; height: 28px; accent-color: var(--sw-hot); cursor: pointer; }
+  .swarm-sec .pills span { background: rgba(244,241,232,.08); color: var(--sw-paper); }
+  .sw-data { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; font-size: 15px; }
+  .sw-data h4 { font-size: 13px; font-weight: 600; color: var(--sw-soft); margin-bottom: 8px; }
+  .sw-data ul { list-style: none; }
+  .sw-data li { padding: 8px 0; border-top: 1px solid rgba(244,241,232,.1); }
+  .sw-cta { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 80px; text-align: center; }
+  .sw-cta .fine { color: #96938C; }
+  .sw-actions { display: flex; align-items: center; justify-content: center; gap: 16px 26px; flex-wrap: wrap; }
+  .btn-swarm { background: var(--sw-hot); color: var(--sw-ink); }
+  .btn-swarm:hover { background: #FF7355; }
+  @media (min-width: 641px) and (max-width: 900px) { .swarm-sec .s2, .swarm-sec .s3 { grid-column: span 2; } }
+  @media (max-width: 640px) {
+    .swarm-sec { padding: 110px 0 120px; }
+    .sw-live { grid-template-columns: 1fr; }
+    .sw-win { margin-bottom: 70px; }
+    .sw-bars { height: 90px; gap: 1px; }
+    .sw-eff { grid-template-columns: 1fr; gap: 24px; }
+    .hero p.sub { padding: 0 24px; }
+    .icons { gap: 16px; }
+    .icon-3d { width: min(26vw, 108px); }
+    .icon-name { font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sw-live { transition: none; } }
+
   /* ---------- Studio ---------- */
   .studio { padding: 180px 0 140px; background: var(--bg); }
   .studio .eyebrow-l { font-size: 17px; font-weight: 600; color: var(--ink-2); margin-bottom: 26px; }
   .manifesto { font-size: clamp(34px, 5vw, 64px); line-height: 1.1; font-weight: 700; letter-spacing: -.045em; max-width: 980px; }
   .manifesto .w { color: #D2D2D7; transition: color .35s; }
   .manifesto .w.lit { color: var(--ink); }
-  .manifesto .w.acc.lit { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
-  .numbers { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 120px; border-top: 1px solid var(--line); }
+  .manifesto .w.acc { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+  .numbers { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 120px; border-top: 1px solid var(--line); }
   .num { padding: 30px 24px 0 0; }
   .num b { display: block; font-size: clamp(44px, 5vw, 64px); font-weight: 700; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
   .num span { display: block; margin-top: 10px; color: var(--ink-2); font-size: 15px; max-width: 200px; }
@@ -357,7 +445,7 @@
     .hero { padding-top: 110px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .rv { opacity: 1; transform: none; transition: none; }
+    .motion-ready .rv { opacity: 1; transform: none; transition: none; }
     .aurora span, .wave i, .scroll-cue::after, .live::before { animation: none; }
   }
 </style>
@@ -366,13 +454,14 @@
 
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a href="#top" class="brand" aria-label="RIDI Labs home">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="mark-bg" width="24" height="24" rx="6.5"/><circle cx="8.4" cy="12" r="3" fill="#8FB778"/><circle cx="15.6" cy="12" r="3" fill="#FF6B2C"/></svg>
-      RIDI Labs
+    <a href="#top" class="brand" aria-label="RiDi Labs home">
+      <img src="assets/ridi-brandmark.png" width="30" height="30" alt="">
+      RiDi Labs
     </a>
     <nav class="nav-links">
       <a href="#drift">Drift</a>
       <a href="#scoutpro">FTC ScoutPro</a>
+      <a href="#swarm">Swarm</a>
       <a href="#studio">Studio</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -384,9 +473,9 @@
   <!-- HERO -->
   <section class="hero" data-nav="light">
     <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
-    <div class="kicker rv">RIDI Labs</div>
+    <img class="hero-logo rv" src="assets/ridi-labs-logo.png" width="144" height="144" alt="RiDi Labs LLC">
     <h1 class="rv d1">Apps that <em class="s">earn</em> their place on your phone.</h1>
-    <p class="sub rv d2">An independent studio in Livingston, New Jersey. We make a small number of iPhone apps and put real care into each one.</p>
+    <p class="sub rv d2">An independent studio. We make a small number of apps for iPhone, Mac and Windows, and put real care into each one.</p>
     <div class="icons rv d3">
       <a class="icon-tile" href="#drift">
         <div class="icon-3d" data-tilt><img src="assets/drift-icon.png" alt="Drift app icon"></div>
@@ -395,6 +484,10 @@
       <a class="icon-tile" href="#scoutpro">
         <div class="icon-3d" data-tilt><img src="assets/ftcscoutpro-icon.png" alt="FTC ScoutPro app icon"></div>
         <div class="icon-name">FTC ScoutPro <span class="chev">›</span></div>
+      </a>
+      <a class="icon-tile" href="#swarm">
+        <div class="icon-3d" data-tilt><img src="assets/swarm-icon.png" alt="Swarm app icon"></div>
+        <div class="icon-name">Swarm <span class="chev">›</span></div>
       </a>
     </div>
     <div class="scroll-cue" aria-hidden="true"></div>
@@ -511,19 +604,30 @@
         </div>
 
         <div class="card s6 rv">
-          <div class="price-row">
-            <div>
-              <div class="label">Pricing</div>
-              <div class="big-price">$0.99<span>/month</span></div>
-              <p>Starts with a free 3-day trial. It costs less than the time you lose to one scroll session.</p>
+          <div class="label">Pricing</div>
+          <h3>For you. Or your family.</h3>
+          <div class="plans">
+            <div class="plan">
+              <h4>Personal</h4>
+              <div class="big-price">$4.99<span>/month</span></div>
+              <p class="annual">Or $29.99/year · save 50%</p>
+              <p>For one person: app blocking, tasks, routines, protected hours and progress insights.</p>
+              <p class="plan-note">Choose monthly or yearly in the app.</p>
             </div>
-            <div style="display:flex;flex-direction:column;align-items:flex-start;gap:16px">
+            <div class="plan">
+              <h4>Family</h4>
+              <div class="big-price">$7.99<span>/month</span></div>
+              <p class="annual">Starting price for one child</p>
+              <p>Parents assign tasks, review proof and approve earned screen time across the family's devices.</p>
+              <p class="plan-note">Up to $19.99/month for five or more children.</p>
+            </div>
+          </div>
+          <div class="pricing-cta">
               <a class="store" href="https://apps.apple.com/app/drift-screentime/id6778215875" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.39-.92-2.38-3.68zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.51 2.69-1.28z"/></svg>
                 <span><small>Download on the</small>App Store</span>
               </a>
-              <a class="link" href="https://driftproductivity.com" target="_blank" rel="noopener">Visit driftproductivity.com <span class="chev">›</span></a>
-            </div>
+              <a class="link" href="https://driftproductivity.com/#pricing" target="_blank" rel="noopener">Compare plans on Drift <span class="chev">›</span></a>
           </div>
         </div>
       </div>
@@ -578,7 +682,7 @@
           <div class="label">Live rankings</div>
           <h3>Every team in your region, ranked.</h3>
           <p>Pick your region and every team loads right away, ordered by performance rating.</p>
-          <div class="rank-head"><span>New Jersey · DECODE</span><span class="live">Live</span></div>
+          <div class="rank-head"><span>Regional rankings · DECODE</span><span class="live">Live</span></div>
           <div class="rank"><span class="n">1</span><div class="who"><b>#7244</b><span>OUT of the BOX</span><div class="bar"><i data-w="100"></i></div></div><span class="v">185.7</span></div>
           <div class="rank"><span class="n">2</span><div class="who"><b>#9791</b><span>Divide by Zero</span><div class="bar"><i data-w="96.8"></i></div></div><span class="v">179.7</span></div>
           <div class="rank"><span class="n">3</span><div class="who"><b>#23268</b><span>Ultraviolet</span><div class="bar"><i data-w="94.2"></i></div></div><span class="v">174.9</span></div>
@@ -630,17 +734,106 @@
     </div>
   </section>
 
+  <!-- SWARM: a desktop app, so it gets a window instead of a phone scene -->
+  <section class="swarm-sec" id="swarm" data-nav="dark" aria-label="Swarm">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="eyebrow"><img src="assets/swarm-icon.png" alt="">Swarm</div>
+        <h2>Never build <em class="s">alone.</em></h2>
+        <p>Live sessions with friends for people who use Claude Code or ChatGPT's Codex. Everyone works on their own project, on the same clock. For Mac and Windows.</p>
+      </div>
+
+      <div class="sw-switch rv" role="group" aria-label="Show the app">
+        <button type="button" data-sw="solo" aria-pressed="true">On your own</button>
+        <button type="button" data-sw="live" aria-pressed="false">In a live session</button>
+      </div>
+      <div class="sw-win rv" id="swWin">
+        <div class="sw-title" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="sw-views">
+          <div class="sw-view sw-solo">
+            <div>
+              <div class="k">Current session</div>
+              <div class="sw-big" id="swSolo">1:23:05</div>
+              <div class="d">76.1k tokens, efficiency 59</div>
+              <div class="sw-bars" id="swDay" aria-hidden="true"></div>
+              <div class="sw-axis" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+            </div>
+          </div>
+          <div class="sw-view sw-live">
+            <div>
+              <div class="k">Time left</div>
+              <div class="sw-big" id="swLeft">31:55</div>
+              <div class="d">You're 1st of 3</div>
+              <div class="sw-bars" id="swRace" aria-hidden="true"></div>
+              <div class="sw-axis" aria-hidden="true"><span>Start</span><span>50 min</span></div>
+            </div>
+            <table class="sw-table">
+              <thead><tr><th scope="col">Maya's session</th><th scope="col">Tokens</th><th scope="col">Efficiency</th></tr></thead>
+              <tbody>
+                <tr class="me"><td><span>1</span>You</td><td>30.2k</td><td>59</td></tr>
+                <tr><td><span>2</span>Maya</td><td>24.8k</td><td>55</td></tr>
+                <tr><td><span>3</span>Ines</td><td>21.6k</td><td>71</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento">
+        <div class="card s4 rv">
+          <div class="label">Efficiency</div>
+          <h3>Two ways to come first.</h3>
+          <p>One ranking counts tokens. The other counts the lines you change for the tokens you use, next to your own usual. An ordinary day for you scores 50.</p>
+          <div class="sw-eff">
+            <div class="sw-big" id="swScore">50</div>
+            <div>
+              <label for="swLines"><output id="swLinesOut" for="swLines">25</output> lines changed per 10,000 tokens, if you usually change 25</label>
+              <input id="swLines" type="range" min="1" max="200" value="25">
+            </div>
+          </div>
+        </div>
+        <div class="card s2 rv d1">
+          <div class="label">Challenges</div>
+          <h3>Pick a friend who's online.</h3>
+          <p>The clock starts for both of you when they accept. Rematch as often as you like.</p>
+          <div class="pills"><span>25 min</span><span>50 min</span><span>90 min</span><span>120 min</span></div>
+        </div>
+        <div class="card s3 rv">
+          <div class="label">Private</div>
+          <h3>Counts. Never your code.</h3>
+          <div class="sw-data">
+            <div><h4>Sent</h4><ul><li>Tokens and models</li><li>Lines changed</li><li>Number of prompts</li><li>When you worked</li></ul></div>
+            <div><h4>Never sent</h4><ul><li>Your prompts</li><li>The replies</li><li>Your code</li><li>File and project names</li></ul></div>
+          </div>
+        </div>
+        <div class="card s3 rv d1">
+          <div class="label">Free</div>
+          <h3>Nothing to set up.</h3>
+          <p>Swarm reads the usage numbers Claude Code already keeps on your computer. If you use Codex too, turn on "Count ChatGPT" and it adds those.</p>
+          <p>Claim a username and you're in. It doesn't ask for an email or a password, and there are no ads.</p>
+        </div>
+      </div>
+
+      <div class="sw-cta rv">
+        <div class="sw-actions">
+          <a class="btn btn-swarm" href="https://token-party.riaan-sanghanialt.workers.dev/#get" target="_blank" rel="noopener">Get Swarm for Mac or Windows</a>
+          <a class="link" href="https://token-party.riaan-sanghanialt.workers.dev/#demo" target="_blank" rel="noopener">Try the demo <span class="chev">›</span></a>
+        </div>
+        <p class="fine">For macOS 13 or Windows 10, or newer. Swarm isn't made by Anthropic or OpenAI. Claude is a trademark of Anthropic, and ChatGPT and Codex are trademarks of OpenAI. The people and numbers shown are made up.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- STUDIO -->
   <section class="studio" id="studio" data-nav="light">
     <div class="wrap">
       <div class="eyebrow-l rv">The studio</div>
-      <p class="manifesto" id="manifesto">RIDI Labs is a small, student-run studio. We build for problems we *actually* have: phones that eat whole afternoons, and robotics scouting that still happened on paper. We design it, write the Swift, run the servers and ship the updates *ourselves.*</p>
+      <p class="manifesto" id="manifesto">RiDi Labs is a small, student-run studio. We build for problems we *actually* have: phones that eat whole afternoons, and robotics scouting that still happened on paper. We design it, write the Swift, run the servers and ship the updates *ourselves.*</p>
 
       <div class="numbers">
         <div class="num rv"><b data-count="2">0</b><span>apps live on the App Store</span></div>
-        <div class="num rv d1"><b data-count="6">0</b><span>programming languages behind Drift</span></div>
-        <div class="num rv d2"><b data-count="0">0</b><span>ads in any of our apps</span></div>
-        <div class="num rv d3"><b>2026</b><span>Drift launched on Product Hunt in August</span></div>
+        <div class="num rv d1"><b data-count="0">0</b><span>ads in any of our apps</span></div>
+        <div class="num rv d2"><b>2026</b><span>Drift launched on Product Hunt in August</span></div>
       </div>
 
       <div class="principles">
@@ -670,10 +863,11 @@
       <p class="rv d1">Questions, feedback, press or partnerships. We read every message.</p>
       <a class="btn btn-ink rv d2" href="mailto:hello@ridilabs.com">hello@ridilabs.com</a>
       <div class="foot">
-        <span>© 2026 RIDI LABS LLC · Livingston, New Jersey</span>
+        <span>© 2026 RIDI LABS LLC</span>
         <nav>
           <a href="https://apps.apple.com/app/drift-screentime/id6778215875" target="_blank" rel="noopener">Drift</a>
           <a href="https://apps.apple.com/us/app/ftc-scoutpro/id6801299833" target="_blank" rel="noopener">FTC ScoutPro</a>
+          <a href="https://token-party.riaan-sanghanialt.workers.dev" target="_blank" rel="noopener">Swarm</a>
           <a href="https://driftproductivity.com" target="_blank" rel="noopener">driftproductivity.com</a>
         </nav>
       </div>
@@ -683,6 +877,8 @@
 
 <script>
 (() => {
+  // Keep the static site readable if this browser cannot run the reveal system.
+  if (!('IntersectionObserver' in window)) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => 1 - Math.pow(1 - t, 3);
@@ -697,7 +893,10 @@
   const words = [...man.querySelectorAll('.w')];
 
   /* Reveal + one-shot animations */
+  const counted = new WeakSet();
   const countUp = el => {
+    if (counted.has(el)) return;
+    counted.add(el);
     const target = +el.dataset.count, dur = 1400, t0 = performance.now();
     if (reduce || target === 0) { el.textContent = target.toLocaleString(); return; }
     const tick = now => {
@@ -720,6 +919,7 @@
     el.querySelectorAll('[data-count]').forEach(countUp);
     if (el.dataset.count !== undefined) countUp(el);
   };
+  document.documentElement.classList.add('motion-ready');
   pending.forEach(el => io.observe(el));
   // Hero animates on load rather than waiting on the observer
   setTimeout(() => document.querySelectorAll('.hero .rv').forEach(reveal), 60);
@@ -779,11 +979,13 @@
       appEl: q('.ps-app'), after: q('.ps-after'), splash: q('.ps-splash'), ui: q('.ps-ui'), island: q('.ps-island'), fill: q('.ps-fill'),
       sq: q(`.ps-ic[data-app="${el.dataset.app}"] .sq`),
       bal: q('.dui .num'), barI: q('.dui .bar i'), lab: q('.dui .lab'), tasks: [...el.querySelectorAll('.dui .tk')],
-      m: null, mins: -1, cur: null
+      m: null, mins: -1, cur: null, rendered: null, complete: false, compacted: false
     };
   });
 
   const measure = sc => {
+    sc.el.classList.remove('finished');
+    sc.rendered = null;
     const vw = innerWidth, vh = innerHeight, mobile = vw < 820;
     const sh = mobile ? Math.min(vh * 0.56, 620) : Math.min(vh * 0.76, 780);
     const sw = sh * 1320 / 2868, bz = sw * 0.045, sr = sw * 0.15;
@@ -807,8 +1009,11 @@
   const sceneFrame = sc => {
     const m = sc.m, r = sc.el.getBoundingClientRect();
     if (r.bottom < 0 || r.top > m.vh) return;
+    if (sc.rendered === sc.cur) return;
+    sc.rendered = sc.cur;
     const p = clamp(sc.cur);
     sc.el._p = p;
+    sc.el.classList.toggle('finished', p === 1);
 
     const enter = ease(clamp(sc.cur + 1));
     const tap = clamp((p - 0.05) / 0.10);
@@ -899,56 +1104,99 @@
   scenes.forEach(measure);
   addEventListener('resize', () => scenes.forEach(measure));
 
-  /* Smoothing: each scene's animation glides toward the scroll position at a
-     capped speed, so a fast flick still plays the full animation slowly.
-     cur runs -1..0 while the phone rises in, then 0..1 while pinned. */
-  const MAX_RATE = 0.38;   // pinned progress per second (full scene >= ~2.6s)
-  const SMOOTH = 6;        // higher = snappier follow
-  const OVERLAP = 0.42;    // must match .pscene + section margin-top (42vh)
-  let bypassUntil = 0;     // anchor jumps skip the hold/smoothing
-  document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) bypassUntil = performance.now() + 1200; });
-
-  const sceneTarget = sc => {
-    const r = sc.el.getBoundingClientRect(), vh = innerHeight;
-    return r.top > 0 ? clamp(-r.top / vh, -1, 0) : clamp(-r.top / (r.height - vh * (1 + OVERLAP)));
+  /* A small deliberate scroll starts a five-second sequence: tap, app launch,
+     working UI, then the full phone tilt/zoom. Scroll position never skips a
+     phase. Keep this user-triggered sequence visible even when decorative
+     effects are reduced; do not turn it into a jump cut. */
+  const SCENE_SECONDS = 5;
+  const START_SCROLL = 0.14; // viewport heights past the scene entrance
+  const RESET_SCROLL = 0.04;
+  let sceneHold = null;
+  let navigating = false;
+  let previousScrollY = scrollY;
+  const pinScene = () => {
+    if (!sceneHold) return;
+    const y = sceneHold.el.getBoundingClientRect().top + scrollY + innerHeight * START_SCROLL;
+    if (Math.abs(scrollY - y) > 0.5) scrollTo({ top: y, behavior: 'instant' });
+    previousScrollY = y;
   };
-  const stepScene = (sc, dt) => {
-    const target = sceneTarget(sc), r = sc.el.getBoundingClientRect();
-    const offscreen = r.bottom < 0 || r.top > innerHeight;
-    if (sc.cur === null || reduce || offscreen || performance.now() < bypassUntil) { sc.cur = target; return false; }
-    const d = target - sc.cur;
-    if (Math.abs(d) < 0.0004) { sc.cur = target; return false; }
-    const max = MAX_RATE * (sc.cur < 0 ? 2 : 1) * dt;
-    sc.cur += Math.max(-max, Math.min(max, d * (1 - Math.exp(-dt * SMOOTH))));
-    return true;
+  const holdScene = sc => {
+    sceneHold = sc;
+    sc.complete = true;
+    if (sc.cur === null || sc.cur < 0) sc.cur = 0;
+    pinScene();
   };
-
-  /* Hold the page at a scene's edge until its animation has caught up */
-  const holdFor = (y, dir) => {
-    if (reduce || performance.now() < bypassUntil) return null;
-    const vh = innerHeight;
-    for (const sc of scenes) {
-      if (sc.cur === null) continue;
-      const start = sc.el.offsetTop, end = start + sc.el.offsetHeight - vh * (1 + OVERLAP);
-      if (dir >= 0 && y > end - 2 && y < end + vh && sc.cur < 0.985) return end;
-      if (dir <= 0 && y < start + 2 && y > start - vh && sc.cur > 0.015) return start;
+  // Explicit navigation and Escape can always leave a playing scene.
+  const skipScene = () => {
+    if (sceneHold) sceneHold.cur = 1;
+    sceneHold = null;
+  };
+  addEventListener('click', e => {
+    if (e.target.closest('a[href]')) {
+      skipScene();
+      navigating = true;
+      requestAnimationFrame(() => { navigating = false; });
     }
-    return null;
-  };
+  });
+  addEventListener('hashchange', skipScene);
   addEventListener('wheel', e => {
-    const at = holdFor(scrollY, Math.sign(e.deltaY));
-    if (at !== null && Math.abs(scrollY - at) < 3) e.preventDefault();
+    if (sceneHold && e.deltaY && !e.ctrlKey) e.preventDefault();
   }, { passive: false });
+  addEventListener('touchmove', e => {
+    if (sceneHold && e.touches.length === 1) e.preventDefault();
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { skipScene(); return; }
+    if (!sceneHold || e.target.closest('input, textarea, select, button, a, [contenteditable]')) return;
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) e.preventDefault();
+  });
+  const stepScene = (sc, dt) => {
+    let r = sc.el.getBoundingClientRect();
+    const vh = innerHeight;
+    const distance = -r.top / vh;
+    if (distance <= RESET_SCROLL) {
+      sc.complete = false;
+      if (sc.compacted) {
+        sc.el.style.height = '';
+        sc.compacted = false;
+      }
+    } else if (distance >= START_SCROLL && r.bottom > 0 && !sc.complete) {
+      holdScene(sc);
+      r = sc.el.getBoundingClientRect();
+    }
 
-  let ticking = false, lastT = 0, lastY = scrollY;
+    if (r.bottom <= 0 || r.top >= vh) {
+      sc.cur = r.bottom <= 0 ? 1 : -1;
+      return false;
+    }
+    // A restored position or anchor entrance still gets the visible sequence.
+    if (sc.cur === null) sc.cur = clamp(distance, -1, 0);
+    const target = sc.complete ? 1 : clamp(distance, -1, 0);
+    const d = target - sc.cur;
+    const speed = sc.complete && sc.cur >= 0 ? 1 / SCENE_SECONDS : 1.5;
+    const step = speed * dt;
+    sc.cur = Math.abs(d) <= step ? target : sc.cur + Math.sign(d) * step;
+
+    if (sc.complete && sc.cur === 1 && !sc.compacted) {
+      // End the sticky runway at the current viewport. With the 42vh overlap,
+      // the next card now starts at 58vh, just below the section introduction.
+      // Nothing above the reader moves, and no synthetic scrolling is needed.
+      const height = Math.max(vh, vh - r.top);
+      if (height < r.height) sc.el.style.height = (height / vh * 100) + 'vh';
+      sc.compacted = true;
+      if (sceneHold === sc) sceneHold = null;
+      return true; // one more frame reveals the cards brought into view
+    }
+    return sc.cur !== target;
+  };
+
+  let ticking = false, lastT = 0;
+  let lastFan = '', lastLit = -1;
   const frame = (now = performance.now()) => {
     ticking = false;
     const dt = Math.min(0.05, lastT ? (now - lastT) / 1000 : 0.016);
     lastT = now;
     const vh = innerHeight;
-
-    // anything already above the fold (e.g. after an anchor jump) reveals too
-    if (pending.size) pending.forEach(el => { if (el.getBoundingClientRect().top < vh) reveal(el); });
 
     // Phone scenes
     let moving = false;
@@ -965,7 +1213,10 @@
     const f = ease(clamp((vh - fr.top) / (vh * 0.9)));
     const narrow = innerWidth < 640;
     const spread = narrow ? 70 : Math.min(250, innerWidth * 0.2);
-    phones.forEach(ph => {
+    const fanState = `${f}:${spread}:${narrow}`;
+    if (fanState !== lastFan) {
+      lastFan = fanState;
+      phones.forEach(ph => {
       const off = +ph.dataset.i - 1.5;
       const x = off * spread * f;
       const rot = off * (narrow ? 5 : 7) * f;
@@ -973,22 +1224,38 @@
       const sc = 1 - Math.abs(off) * 0.07 * f;
       ph.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg) scale(${sc})`;
       ph.style.zIndex = 10 - Math.round(Math.abs(off) * 2);
-    });
+      });
+    }
 
     // Manifesto word lighting
     const mr = man.getBoundingClientRect();
     const mp = clamp((vh * 0.8 - mr.top) / (mr.height + vh * 0.25));
     const lit = Math.round(mp * words.length * 1.05);
-    words.forEach((w, i) => w.classList.toggle('lit', i < lit));
+    if (lit !== lastLit) {
+      words.forEach((w, i) => {
+        if ((i < lit) !== (i < lastLit)) w.classList.toggle('lit', i < lit);
+      });
+      lastLit = lit;
+    }
 
     if (moving && !ticking) { ticking = true; requestAnimationFrame(frame); }
     else if (!moving) lastT = 0;
   };
   const onScroll = () => {
-    const y = scrollY, dir = Math.sign(y - lastY);
-    const at = holdFor(y, dir);
-    if (at !== null && Math.abs(y - at) > 2) { scrollTo(0, at); lastY = at; }
-    else lastY = y;
+    if (sceneHold) pinScene();
+    else {
+      // Catch a large wheel/trackpad gesture before it skips over a scene.
+      const y = scrollY;
+      if (y > previousScrollY) {
+        const crossed = scenes.find(sc => {
+          const start = sc.el.getBoundingClientRect().top + y + innerHeight * START_SCROLL;
+          return !sc.complete && previousScrollY <= start && y >= start;
+        });
+        // Anchor navigation should go directly to its requested destination.
+        if (crossed && !navigating) holdScene(crossed);
+      }
+      previousScrollY = scrollY;
+    }
     if (!ticking) { ticking = true; requestAnimationFrame(frame); }
   };
   addEventListener('scroll', onScroll, { passive: true });
@@ -1006,6 +1273,47 @@
       });
     });
   }
+
+  /* Swarm window: turns orange once on its own, then follows the switch */
+  const swWin = document.getElementById('swWin');
+  const swButtons = [...document.querySelectorAll('[data-sw]')];
+  const swShow = view => {
+    swWin.classList.toggle('is-live', view === 'live');
+    swButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sw === view)));
+  };
+  let swTouched = false, swSeconds = 0, swTimer = 0;
+  swButtons.forEach(b => b.addEventListener('click', () => { swTouched = true; swShow(b.dataset.sw); }));
+  const swBars = (id, count, bar) => {
+    document.getElementById(id).innerHTML = Array.from({ length: count }, (_, i) => {
+      const [cls, h] = bar(i, 55 + 45 * Math.abs(Math.sin(i * 2.4) * Math.cos(i * 0.7)));
+      return `<i class="${cls}" style="height:${h}%"></i>`;
+    }).join('');
+  };
+  swBars('swDay', 96, (i, h) => i >= 42 && i < 54 ? ['', h] : i >= 57 && i < 63 ? ['hot', h] : ['off', 3]);
+  swBars('swRace', 50, (i, h) => i < 18 ? ['', h * 0.6] : i === 18 ? ['now', 100] : ['off', 3]);
+  const two = n => String(n).padStart(2, '0');
+  const swTick = () => {
+    swSeconds++;
+    const up = 4985 + swSeconds, left = Math.max(0, 1915 - swSeconds);
+    document.getElementById('swSolo').textContent = `${Math.floor(up / 3600)}:${two(Math.floor(up / 60) % 60)}:${two(up % 60)}`;
+    document.getElementById('swLeft').textContent = `${two(Math.floor(left / 60))}:${two(left % 60)}`;
+  };
+  new IntersectionObserver(([e]) => {
+    clearInterval(swTimer);
+    if (!e.isIntersecting) return;
+    swTimer = setInterval(swTick, 1000);
+    if (!swTouched) setTimeout(() => { if (!swTouched) { swTouched = true; swShow('live'); } }, 1600);
+  }, { threshold: .5 }).observe(swWin);
+
+  /* Same formula as the app: 50 is your usual, twice as good is 67 */
+  const swLines = document.getElementById('swLines');
+  const swScore = () => {
+    const n = +swLines.value;
+    document.getElementById('swLinesOut').textContent = n;
+    document.getElementById('swScore').textContent = Math.round(100 * n / (n + 25));
+  };
+  swLines.addEventListener('input', swScore);
+  swScore();
 
   /* Drift demo */
   const demo = document.getElementById('demo');

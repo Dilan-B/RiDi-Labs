@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Send every insecure request to the canonical HTTPS address. The forwarded
+# protocol check prevents redirect loops when Bluehost terminates TLS at a proxy.
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://ridilabs.com%{REQUEST_URI} [R=301,L]
+
+# Keep one canonical hostname and avoid separate www/non-www copies.
+RewriteCond %{HTTP_HOST} ^www\.ridilabs\.com$ [NC]
+RewriteRule ^ https://ridilabs.com%{REQUEST_URI} [R=301,L]
