@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="assets/ridi-brandmark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Onest:wght@500;600;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,10 +40,11 @@
     --dark-card: #141414;
     --dark-ink: #F5F5F7;
     --dark-ink-2: #A1A1A6;
-    --drift: #C9DDA8;
-    --drift-2: #8FB778;
-    --drift-bg: #0B140F;
-    --drift-card: #122019;
+    --d-sky: #A9D0FF;
+    --d-ink: #0E1B3D;
+    --d-mid: #55628A;
+    --d-paper: #F3F7FE;
+    --d-blue: #2450F0;
     --flame: #FF6B2C;
     --auto: #FF6B5E;
     --teleop: #FFB340;
@@ -115,7 +116,8 @@
   .ps-line p { font-size: clamp(18px, 1.8vw, 22px); color: var(--ink-2); margin-top: 18px; max-width: 420px; line-height: 1.4; letter-spacing: -.015em; }
   .ps-phone { position: absolute; left: 50%; top: 50%; padding: var(--bz); border-radius: var(--pr); background: #1C1C1E; box-shadow: inset 0 0 0 1.5px #3A3A3C, 0 0 0 1px #0A0A0A, 0 60px 120px -40px rgba(0,0,0,.45); will-change: transform; }
   /* Once the dive finishes, use a flat background instead of retaining the enlarged 3D phone. */
-  .pscene.finished[data-app="drift"] .ps-sticky { background: #0B140F; }
+  .pscene.finished[data-app="drift"] .ps-sticky { background: var(--d-sky); }
+  .pscene.finished[data-app="swarm"] .ps-sticky { background: #171717; }
   .pscene.finished[data-app="scout"] .ps-sticky { background: #000; }
   .pscene.finished .ps-sticky { perspective: none; }
   .pscene.finished .ps-phone, .pscene.finished .ps-cap { display: none; }
@@ -125,7 +127,7 @@
   .ps-status { position: absolute; top: 0; left: 0; right: 0; height: 3.4em; padding: 0 2.1em 0 2.4em; display: flex; align-items: center; justify-content: space-between; font-size: .8em; font-weight: 600; z-index: 15; }
   .ps-status svg { width: 4.2em; height: auto; }
   .ps-home { position: absolute; inset: 0; padding: 3.9em 1.6em 0; will-change: transform, opacity; }
-  .ps-wall-drift { background: radial-gradient(120% 60% at 15% 5%, #DCEBC6 0%, transparent 60%), radial-gradient(100% 70% at 90% 95%, #2D5A3F 0%, transparent 65%), linear-gradient(165deg, #8DB38A, #1F3A2A); }
+  .ps-wall-drift { background: radial-gradient(60% 30% at 78% 34%, #FFE27A 0%, transparent 70%), radial-gradient(120% 45% at 20% 105%, #2F9468 0%, transparent 75%), linear-gradient(170deg, #3E7FE0, #9CCBFF 60%, #A5D6BE); }
   .ps-wall-scout { background: radial-gradient(90% 55% at 85% 10%, #FF9F0A 0%, transparent 60%), radial-gradient(110% 70% at 5% 95%, #E24818 0%, transparent 60%), linear-gradient(170deg, #4A2412, #0A0A0A); }
   .ps-grid { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 1.5em; row-gap: 1.25em; }
   .ps-ic { display: flex; flex-direction: column; align-items: center; gap: .35em; min-width: 0; }
@@ -136,7 +138,7 @@
   .ps-dock { position: absolute; left: .6em; right: .6em; bottom: .6em; padding: .85em 1em; border-radius: 2.4em; background: rgba(255,255,255,.2); display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 1.5em; }
   .ps-tap { position: absolute; width: 3.6em; height: 3.6em; margin: -1.8em 0 0 -1.8em; border-radius: 50%; background: rgba(255,255,255,.6); box-shadow: 0 0 0 .25em rgba(255,255,255,.25); z-index: 12; opacity: 0; pointer-events: none; }
   .ps-app { position: absolute; inset: 0; z-index: 10; visibility: hidden; }
-  .ps-app.drift { background: #0B140F; }
+  .ps-app.drift { background: #0B5A43; }
   .ps-app.scout { background: #000; }
   .ps-splash { position: absolute; object-fit: cover; }
   .ps-ui { position: absolute; inset: 0; opacity: 0; }
@@ -149,144 +151,205 @@
   html:not(.motion-ready) .pscene, html:not(.motion-ready) .ps-sticky { height: auto; }
   html:not(.motion-ready) .ps-phone, html:not(.motion-ready) .ps-cap { display: none; }
   html:not(.motion-ready) .ps-after { position: relative; opacity: 1; padding: 100px 24px 70px; background: #000; }
-  html:not(.motion-ready) .drift-after { background: #0B140F; }
+  html:not(.motion-ready) .drift-after { background: var(--d-sky); }
+  html:not(.motion-ready) .swarm-after { background: #171717; }
   html:not(.motion-ready) .pscene + section { margin-top: 0; }
-  .drift-after .eyebrow { color: var(--drift); }
-  .drift-after .head p { color: #9FB0A4; }
+  .drift-after .head { color: var(--d-ink); }
+  .drift-after .head p { color: #2C3B66; }
+  .drift-after .head, .swarm-after .head { position: relative; }
+  .drift-after .d-sun { width: 130px; height: 130px; right: 7%; top: 13vh; isolation: isolate; }
+  .drift-after .d-cloud { width: 170px; left: 0; top: 15vh; animation: cloud-far 80s linear -12s infinite; }
+  .drift-after .d-cloud + .d-cloud { width: 110px; top: 40vh; animation-duration: 110s; animation-delay: -88s; }
+  @keyframes cloud-far { from { transform: translateX(-180px); } to { transform: translateX(100vw); } }
+  .swarm-after .head { color: #F4F1E8; }
+  .swarm-after .eyebrow { color: #FF5733; }
+  .swarm-after .head p { color: #AAA79F; }
   .scout-after .eyebrow { color: var(--flame); }
   .scout-after .head p { color: var(--dark-ink-2); }
 
-  /* Drift in-phone UI (em = screen width / 22) */
-  .dui { padding: 3.9em 1.3em 1.1em; display: flex; flex-direction: column; gap: .8em; }
-  .dui .hd small { display: block; font-size: .58em; letter-spacing: .1em; text-transform: uppercase; color: #6F8475; font-weight: 600; }
-  .dui .hd b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2em; line-height: 1.05; color: #EEF3E8; margin-top: .1em; }
-  .dui .balc { background: #122019; border: 1px solid rgba(201,221,168,.08); border-radius: 1.3em; padding: .95em 1.05em 1.05em; }
-  .dui .balc small { font-size: .58em; letter-spacing: .08em; text-transform: uppercase; color: #8FA595; font-weight: 600; }
-  .dui .num { font-size: 3.1em; font-weight: 700; letter-spacing: -.05em; line-height: 1.05; color: var(--drift); font-variant-numeric: tabular-nums; }
-  .dui .bar { height: .38em; border-radius: .2em; background: rgba(201,221,168,.12); overflow: hidden; margin-top: .45em; }
-  .dui .bar i { display: block; height: 100%; width: 27%; border-radius: .2em; background: linear-gradient(90deg, var(--drift-2), var(--drift)); transition: width .3s; }
-  .dui .row { display: flex; justify-content: space-between; font-size: .64em; font-weight: 600; color: #8FA595; margin-top: .2em; }
-  .dui .tiles2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; }
-  .dui .t2 { aspect-ratio: 1.3; border-radius: .9em; background: #15231B; color: #5E7465; display: grid; place-items: center; transition: background .4s, color .4s; }
-  .dui .t2 svg { width: 1.35em; height: 1.35em; }
-  .dui.open .t2 { background: #20382A; color: #DCE8D0; }
-  .dui .tk { display: flex; align-items: center; gap: .7em; background: #122019; border-radius: 1em; padding: .7em .85em; }
-  .dui .tk .c { width: 1.35em; height: 1.35em; flex-shrink: 0; border-radius: 50%; border: .13em solid #3A5344; display: grid; place-items: center; transition: background .3s, border-color .3s; }
-  .dui .tk .c svg { width: .8em; height: .8em; opacity: 0; transition: opacity .3s; }
-  .dui .tk.done .c { background: var(--drift-2); border-color: var(--drift-2); }
-  .dui .tk.done .c svg { opacity: 1; }
-  .dui .tk .tx { flex: 1; font-size: .72em; font-weight: 600; color: #E6EEDF; transition: color .3s; }
-  .dui .tk .tx small { display: block; font-size: .82em; font-weight: 400; color: #6F8475; margin-top: .1em; }
-  .dui .tk.done .tx { color: #8FA595; }
-  .dui .tk .m { font-size: .68em; font-weight: 600; color: var(--drift); }
-  .dui .tabbar { margin-top: auto; align-self: center; display: flex; gap: 1.8em; padding: .8em 1.6em; border-radius: 2em; background: #15231B; }
-  .dui .tabbar i { width: .5em; height: .5em; border-radius: 50%; background: #3A5344; }
-  .dui .tabbar i:first-child { background: var(--drift); }
+  /* Drift in-phone UI (em = screen width / 22), from the 2.0 app: the sun comes up when you have time */
+  .dui { font-family: Onest, var(--sans); color: var(--d-ink); background: var(--d-paper); overflow: hidden; }
+  .dui .ps-status { color: var(--d-ink); }
+  .d-num { font-family: Unbounded, Onest, var(--sans); font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .dui .sky { position: absolute; inset: 0 0 48%; overflow: hidden; background: linear-gradient(#A9C8FA, #CFF0DF); }
+  .dui .sky::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#8CC0FF, #CFE5FF); opacity: var(--day, 0); }
+  .d-sun { position: absolute; border-radius: 50%; background: linear-gradient(#FFDF57, #FFB31F); }
+  .d-sun::before { content: ""; position: absolute; inset: -75%; border-radius: 50%; background: radial-gradient(circle, rgba(255,217,104,.7) 36%, transparent 70%); z-index: -1; }
+  .dui .d-sun { width: 7em; height: 7em; right: 1.4em; top: 10.5em; isolation: isolate; transform: translateY(calc((1 - var(--day, 0)) * 13em)); }
+  .d-cloud { position: absolute; fill: #fff; opacity: .85; }
+  .dui .d-cloud { width: 4.6em; right: 1em; top: 6.4em; }
+  .d-hills { position: absolute; left: 0; bottom: 0; width: 100%; }
+  .dui .d-hills { height: 6.5em; bottom: 0; }
+  .dui .logo { position: absolute; left: 1.35em; top: 4.2em; font-size: 1em; letter-spacing: -.02em; }
+  .dui .st { position: absolute; left: 1.35em; right: 1.35em; top: 9.3em; }
+  .dui .st small { display: block; font-size: .85em; font-weight: 600; }
+  .dui .st b { display: block; font-size: 2.45em; line-height: 1.15; font-weight: 700; letter-spacing: -.04em; }
+  .dui .st .d-num { font-size: 2.9em; font-weight: 800; }
+  .dui .st-a { opacity: calc(1 - var(--day, 0) * 2.5); }
+  .dui .st-b { opacity: calc(var(--day, 0) * 2 - 1); }
+  .dui .prog { display: flex; align-items: center; gap: .4em; margin-top: 1em; }
+  .dui .prog i { flex: 1; height: .5em; border-radius: 1em; background: rgba(36,80,240,.18); overflow: hidden; }
+  .dui .prog i::after { content: ""; display: block; height: 100%; border-radius: inherit; background: #2450F0; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+  .dui.t1 .prog i:nth-child(1)::after, .dui.t2 .prog i:nth-child(2)::after { transform: none; }
+  .dui .prog span { font-size: .8em; font-weight: 700; margin-left: .3em; }
+  .dui .go { margin-top: .9em; padding: 1.05em; border-radius: 2em; background: #2EC27E; color: #04231A; font-size: .95em; font-weight: 700; text-align: center; opacity: .45; transition: opacity .3s, transform .2s; }
+  .dui.t2 .go { opacity: 1; }
+  .dui.tap .go { transform: scale(.94); }
+  .dui .chips { display: flex; gap: .5em; margin-top: .6em; font-size: .75em; }
+  .dui .chips b { display: inline; font-size: 1em; letter-spacing: 0; }
+  .dui .chips span { padding: .6em .9em; border-radius: 2em; background: rgba(255,255,255,.6); }
+  .dui .sheet { position: absolute; inset: 47% 0 0; padding: 1.3em 1em; border-radius: 1.9em 1.9em 0 0; background: var(--d-paper); }
+  .dui .sh { display: flex; align-items: center; justify-content: space-between; padding: 0 .3em; margin-bottom: 1em; }
+  .dui .sh b { font-size: 1.4em; letter-spacing: -.03em; }
+  .dui .sh span { font-size: .8em; font-weight: 700; color: #fff; background: #2450F0; border-radius: 2em; padding: .85em 1.1em; }
+  .dui .tk { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 1.4em; padding: .85em .8em .85em 1.05em; margin-bottom: .7em; opacity: 0; transform: translateY(1.4em) scale(.96); transition: opacity .3s, transform .45s var(--ease); }
+  .dui.t1 .tk:nth-child(2), .dui.t2 .tk:nth-child(3) { opacity: 1; transform: none; }
+  .dui .tk b { display: block; font-size: .85em; }
+  .dui .tk small { font-size: .72em; color: var(--d-mid); }
+  .dui .tk span { font-size: .78em; font-weight: 700; background: #2EC27E; color: #04231A; border-radius: 2em; padding: .75em 1.1em; }
+  .dui .tabbar { position: absolute; left: .9em; right: .9em; bottom: 1.3em; display: grid; grid-template-columns: repeat(3, 1fr); padding: .35em; border-radius: 2.2em; background: #fff; box-shadow: 0 .4em 1.4em rgba(14,27,61,.1); }
+  .dui .tabbar span { padding: 1.15em 0; border-radius: 2.2em; text-align: center; font-size: .7em; font-weight: 600; color: var(--d-mid); }
+  .dui .tabbar span:first-child { background: #2450F0; color: #fff; }
+
+  /* Laptop scene (em = screen width / 60) */
+  .ps-mac { border-radius: calc(var(--sr) + var(--bz)); }
+  .ps-mac::after { content: ""; position: absolute; left: -7%; right: -7%; top: 100%; height: calc(var(--sw) * .026); border-radius: 0 0 calc(var(--sw) * .025) calc(var(--sw) * .025); background: linear-gradient(#4A4A4D, #242426); }
+  .ps-mac .ps-island { top: 0; width: 7em; height: 1.5em; margin-left: -3.5em; border-radius: 0 0 .6em .6em; }
+  .ps-wall-swarm { padding: 0; background: radial-gradient(80% 90% at 85% 105%, #FF5733 0%, transparent 65%), radial-gradient(70% 80% at 5% 0%, #54504A 0%, transparent 70%), #1D1C1B; }
+  .mac-bar { display: flex; justify-content: space-between; padding: .45em 1.4em; font-size: .95em; font-weight: 500; background: rgba(0,0,0,.2); }
+  .mac-bar b { margin-right: 1.2em; }
+  .mac-dock { position: absolute; left: 50%; bottom: .8em; transform: translateX(-50%); display: flex; gap: .7em; padding: .6em .75em; border-radius: 1.5em; background: rgba(255,255,255,.2); }
+  .mac-dock .ps-ic { width: 3.7em; }
+  .ps-app.swarm { background: #171717; }
+  .swui > div { position: absolute; inset: 0; padding: 3.6em 4.4em; }
+  .swui .solo { background: #171717; color: #F4F1E8; }
+  .swui .live2 { background: #FF5733; color: #171717; clip-path: inset(calc((1 - var(--live, 0)) * 100%) 0 0); display: grid; grid-template-columns: 1.15fr 1fr; gap: 4em; }
+  .swui small { display: block; font-size: 1.4em; font-weight: 600; }
+  .swui .sw-big { font-size: 10.5em; margin: .06em 0 .1em; }
+  .swui .sw-bars { height: 8.5em; margin-top: 2em; gap: .22em; border-width: .3em; }
+  .swui .sw-bars i { transform: none; }
+  .swui .race { position: relative; margin-top: 3em; }
+  .swui .race div { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; padding: .85em 0; border-top: .12em solid #C93C1C; font-size: 1.6em; transition: transform .4s var(--ease); font-variant-numeric: tabular-nums; }
+  .swui .race .me { font-weight: 700; }
+  /* Usage bars rise and fill the view, carrying you into the dark section */
+  .sw-rise { position: absolute; inset: 0; z-index: 2; display: flex; pointer-events: none; }
+  .sw-rise i { flex: 1; margin-right: -1px; background: #171717; transform: scaleY(0); transform-origin: bottom; }
 
   @media (max-width: 819px) {
     .ps-cap .eyebrow { justify-content: center; margin-bottom: 10px; }
     .ps-line h2 { font-size: clamp(34px, 9vw, 52px); }
     .ps-line p { display: none; }
+    .drift-after .d-sun { width: 84px; height: 84px; right: 5%; top: 74px; }
   }
 
   /* ---------- Section heads ---------- */
   .dark { background: #000; color: var(--dark-ink); }
-  .drift-sec { background: var(--drift-bg); color: var(--dark-ink); padding: 0 0 160px; }
+  .drift-sec { background: linear-gradient(var(--d-sky), #DCEBFF 900px, #EDF5FF 65%, var(--bg)); color: var(--d-ink); padding: 0 0 160px; }
   .head { text-align: center; margin: 0 auto 64px; max-width: 820px; }
   .head .eyebrow { font-size: 17px; font-weight: 600; margin-bottom: 12px; display: inline-flex; align-items: center; gap: 10px; }
   .head .eyebrow img { width: 30px; height: 30px; border-radius: 7px; }
   .head h2 { font-size: clamp(40px, 6vw, 80px); line-height: 1.04; font-weight: 700; letter-spacing: -.045em; }
   .head p { font-size: clamp(19px, 2vw, 24px); line-height: 1.35; margin-top: 22px; letter-spacing: -.015em; }
-  .drift-sec .head p { color: #9FB0A4; }
   .dark .head p { color: var(--dark-ink-2); }
-  .drift-sec .eyebrow { color: var(--drift); }
   .scout-sec .eyebrow { color: var(--flame); }
 
   /* ---------- Bento ---------- */
   .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
   .card { border-radius: 28px; padding: 36px; position: relative; overflow: hidden; }
-  .drift-sec .card { background: var(--drift-card); border: 1px solid rgba(201,221,168,.07); }
+  .drift-sec .card { background: #fff; box-shadow: 0 1px 2px rgba(7,11,31,.04), 0 14px 34px rgba(14,27,61,.07); }
   .scout-sec .card { background: var(--dark-card); border: 1px solid rgba(255,255,255,.05); }
   .card .label { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
-  .drift-sec .card .label { color: var(--drift-2); }
+  .drift-sec .card .label { color: var(--d-blue); }
   .scout-sec .card .label { color: var(--flame); }
   .card h3 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.12; font-weight: 700; letter-spacing: -.035em; }
   .card p { font-size: 17px; line-height: 1.45; margin-top: 12px; }
-  .drift-sec .card p { color: #9FB0A4; }
+  .drift-sec .card p { color: var(--d-mid); }
   .scout-sec .card p { color: var(--dark-ink-2); }
   .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s6 { grid-column: span 6; }
   .r2 { grid-row: span 2; }
 
-  /* Demo card */
+  /* Demo: a focus session, sped up. Night sky while locked, daylight once earned. */
   .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; min-height: 100%; }
-  .demo-phone { background: #07100B; border: 1px solid rgba(201,221,168,.12); border-radius: 34px; padding: 26px 20px 22px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
-  .bal { text-align: center; padding: 8px 0 20px; }
-  .bal small { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #6F8475; font-weight: 600; }
-  .bal b { display: block; font-size: 54px; font-weight: 700; letter-spacing: -.05em; line-height: 1.05; font-variant-numeric: tabular-nums; color: #F5F5F7; transition: color .5s; }
-  .demo.won .bal b { color: var(--drift); }
-  .tiles { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 18px; }
-  .tile { aspect-ratio: 1; border-radius: 16px; background: #15231B; display: grid; place-items: center; position: relative; font-size: 11px; color: #6F8475; font-weight: 600; transition: background .5s, color .5s, transform .5s var(--ease); }
-  .tile svg { width: 22px; height: 22px; margin-bottom: 4px; }
-  .tile .in { display: flex; flex-direction: column; align-items: center; }
-  .tile .lk { position: absolute; top: 7px; right: 7px; width: 14px; height: 14px; opacity: .8; transition: opacity .4s; }
-  .demo.won .tile { background: #20382A; color: #DCE8D0; }
-  .demo.won .tile .lk { opacity: 0; }
-  .demo.won .tile:nth-child(1) { transition-delay: .05s; } .demo.won .tile:nth-child(2) { transition-delay: .15s; } .demo.won .tile:nth-child(3) { transition-delay: .25s; }
-  .task { display: flex; align-items: center; gap: 12px; background: #15231B; border-radius: 16px; padding: 12px 14px; }
-  .check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #3A5344; flex-shrink: 0; display: grid; place-items: center; transition: background .3s, border-color .3s; }
-  .check svg { width: 14px; height: 14px; opacity: 0; transition: opacity .3s; }
-  .demo.won .check { background: var(--drift-2); border-color: var(--drift-2); }
-  .demo.won .check svg { opacity: 1; }
-  .task .t { flex: 1; font-size: 14px; font-weight: 600; color: #E6EEDF; }
-  .task .t small { display: block; font-weight: 400; color: #6F8475; font-size: 12px; }
-  .status { height: 22px; margin-top: 14px; font-size: 13px; text-align: center; color: #8FA595; display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .spin { width: 13px; height: 13px; border-radius: 50%; border: 2px solid rgba(201,221,168,.2); border-top-color: var(--drift); animation: spin .8s linear infinite; }
+  .demo-sky { position: relative; isolation: isolate; height: 440px; border-radius: 26px; overflow: hidden; color: #fff; text-align: center; font-family: Onest, var(--sans); background: linear-gradient(#12295E, #0C4A60 60%, #1B7A70); transition: color .8s; }
+  .demo-sky::before { content: ""; position: absolute; inset: 0; z-index: -3; background: linear-gradient(#8CC0FF, #CFE5FF); opacity: 0; transition: opacity 1.2s; }
+  .demo-sky .stars { position: absolute; inset: 0; width: 100%; height: 70%; z-index: -3; fill: #fff; transition: opacity .8s; }
+  .demo-sky .d-sun { width: 110px; height: 110px; right: 12%; top: 60px; z-index: -2; transform: translateY(420px); transition: transform 1.4s var(--ease); }
+  .demo-sky .d-hills { height: 130px; z-index: -1; }
+  .d-hills path { transition: fill 1.2s; }
+  .demo-sky .d-hills path:nth-child(1) { fill: #1F7D68; } .demo-sky .d-hills path:nth-child(2) { fill: #0F5545; }
+  .demo-sky h4 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; padding: 30px 20px 0; }
+  .ring { position: relative; width: 220px; height: 220px; margin: 22px auto 0; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 9; stroke-linecap: round; transition: opacity .6s; }
+  .ring .bead { position: absolute; inset: 0; transition: opacity .6s; }
+  .ring .bead::after { content: ""; position: absolute; left: 50%; top: 0; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: #FFC83D; box-shadow: 0 0 22px 6px rgba(255,200,61,.6); }
+  .ring .mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring .d-num { font-size: 36px; line-height: 1.2; }
+  .ring small { font-size: 14px; font-weight: 500; }
+  .demo-sky .status { position: absolute; left: 0; right: 0; bottom: 24px; font-size: 14px; font-weight: 600; color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .demo.won .demo-sky { color: var(--d-ink); }
+  .demo.won .demo-sky::before { opacity: 1; }
+  .demo.won .stars, .demo.won .ring svg, .demo.won .bead { opacity: 0; }
+  .demo.won .d-sun { transform: none; }
+  .demo.won .d-hills path:nth-child(1) { fill: #5DB887; } .demo.won .d-hills path:nth-child(2) { fill: #1F7A5A; }
+  .spin { width: 13px; height: 13px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); border-top-color: #FFD23F; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 17px/1 var(--sans); letter-spacing: -.01em; border: 0; cursor: pointer; border-radius: 980px; padding: 14px 24px; transition: transform .2s var(--ease), background .2s, opacity .2s; }
   .btn:active { transform: scale(.97); }
-  .btn-drift { background: var(--drift); color: #0B140F; }
-  .btn-drift:hover { background: #D8E8BD; }
+  .btn-drift { background: #2EC27E; color: #04231A; }
+  .btn-drift:hover { background: #45D190; }
   .btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; opacity: .8; }
   .btn-ghost:hover { opacity: 1; }
   .btn[disabled] { opacity: .5; cursor: default; }
   .demo-copy h3 { font-size: clamp(30px, 3.4vw, 44px); }
   .demo-copy .btn { margin-top: 28px; }
 
-  /* Chat card */
-  .bubbles { margin-top: 26px; display: flex; flex-direction: column; gap: 8px; }
-  .bub { max-width: 88%; padding: 10px 14px; border-radius: 20px; font-size: 15px; line-height: 1.35; }
-  .bub.ai { background: #1D3326; color: #DCE8D0; border-bottom-left-radius: 6px; }
-  .bub.me { background: var(--drift); color: #0B140F; align-self: flex-end; border-bottom-right-radius: 6px; }
+  /* Timelapse card */
+  .pic { position: relative; margin: 36px 0 8px; display: flex; justify-content: center; }
+  .lapse { width: 220px; aspect-ratio: 640 / 1138; border-radius: 26px; overflow: hidden; position: relative; box-shadow: 0 0 0 8px #070B1F, 0 24px 50px rgba(14,27,61,.25); }
+  .lapse img { width: 100%; height: 100%; object-fit: cover; object-position: top; animation: lapse 9s ease-in-out infinite alternate; }
+  .lapse::before { content: ""; position: absolute; z-index: 1; left: 16px; right: 54px; top: 20px; height: 4px; border-radius: 2px; background: #FFD23F; transform-origin: left; animation: scrub 9s linear infinite; }
+  @keyframes lapse { from { transform: scale(1.02); } to { transform: scale(1.12) translateY(-1%); } }
+  @keyframes scrub { from { transform: scaleX(0); } to { transform: none; } }
 
-  /* Siri card */
-  .wave { display: flex; align-items: center; gap: 5px; height: 48px; margin-top: 26px; }
-  .wave i { display: block; height: 44px; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--drift-2), var(--drift)); animation: wv 1.2s ease-in-out infinite; }
-  .wave i:nth-child(odd) { animation-duration: .9s; }
-  .wave i:nth-child(3n) { animation-duration: 1.5s; }
-  @keyframes wv { 0%,100% { transform: scaleY(.2273); } 50% { transform: scaleY(1); } }
-  .quote { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.15; color: #E6EEDF; margin-top: 18px; letter-spacing: -.01em; }
+  /* Friends card: the more they've earned today, the higher they float */
+  .floaters { position: relative; isolation: isolate; flex: 1; min-height: 344px; margin: 28px -36px -36px; overflow: hidden; background: linear-gradient(#8CC0FF, #CFE5FF); font-family: Onest, var(--sans); }
+  .floaters .d-sun { width: 120px; height: 120px; right: 15%; top: 110px; z-index: -2; }
+  .floaters .d-cloud { width: 110px; top: 34px; left: 0; z-index: -2; animation: cloud 46s linear -14s infinite; }
+  .floaters .d-cloud + .d-cloud { width: 74px; top: 96px; animation-duration: 64s; animation-delay: -44s; }
+  @keyframes cloud { from { transform: translateX(-130px); } to { transform: translateX(660px); } }
+  .floaters .d-hills { height: 120px; z-index: -1; }
+  .fl { position: absolute; left: var(--x); bottom: 40px; margin-left: -32px; width: 64px; transform: translateY(calc(var(--h) * -1)); transition: transform 1.6s var(--ease) .25s; }
+  .motion-ready .rv:not(.in) .fl { transform: translateY(60px); }
+  .fl div { position: relative; text-align: center; animation: bob 4.5s ease-in-out infinite; animation-delay: var(--dl, 0s); }
+  .fl i { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; font-style: normal; font-weight: 700; font-size: 19px; color: #fff; background: var(--c); box-shadow: 0 0 0 3px #FFD23F, 0 0 30px rgba(255,200,61,.8); }
+  .fl:not(:has(b)) i { box-shadow: 0 0 0 3px #fff; }
+  .card:has(.floaters) { display: flex; flex-direction: column; }
+  .fl b { position: absolute; top: -8px; right: -16px; padding: 4px 8px; border-radius: 20px; background: var(--d-ink); color: #FFE27A; font-size: 12px; line-height: 1.2; }
+  .fl span { display: inline-block; margin-top: 8px; padding: 2px 9px; border-radius: 20px; background: rgba(255,255,255,.75); color: var(--d-ink); font-size: 12px; font-weight: 600; }
+  @keyframes bob { 0%,100% { transform: none; } 50% { transform: translateY(-9px); } }
 
   /* Price card */
   .price-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  .big-price { font-size: clamp(56px, 7vw, 84px); font-weight: 700; letter-spacing: -.06em; line-height: 1; color: var(--drift); }
-  .big-price span { font-size: .3em; letter-spacing: -.02em; color: #9FB0A4; font-weight: 500; margin-left: 4px; }
+  .big-price { font-size: clamp(56px, 7vw, 84px); font-weight: 700; letter-spacing: -.06em; line-height: 1; }
+  .big-price span { font-size: .3em; letter-spacing: -.02em; color: var(--d-mid); font-weight: 500; margin-left: 4px; }
   .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin: 28px 0 32px; }
-  .plan + .plan { border-left: 1px solid rgba(201,221,168,.15); padding-left: 32px; }
+  .plan + .plan { border-left: 1px solid rgba(14,27,61,.12); padding-left: 32px; }
   .plan .big-price { font-size: clamp(42px, 5vw, 64px); margin-top: 20px; }
-  .plan .annual { color: var(--drift); font-weight: 600; }
+  .drift-sec .plan .annual { color: #0A6B4B; font-weight: 600; }
   .plan .plan-note { font-size: 14px; }
   .pricing-cta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
   @media (max-width: 640px) {
     .plans { grid-template-columns: 1fr; }
-    .plan + .plan { border-left: 0; border-top: 1px solid rgba(201,221,168,.15); padding: 28px 0 0; }
+    .plan + .plan { border-left: 0; border-top: 1px solid rgba(14,27,61,.12); padding: 28px 0 0; }
   }
   .store { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px 12px 18px; border-radius: 14px; background: #F5F5F7; color: #000; transition: transform .2s var(--ease); }
+  .drift-sec .store { background: var(--d-ink); color: #fff; }
   .store:hover { transform: translateY(-2px); }
   .store svg { width: 22px; height: 22px; }
   .store span { display: flex; flex-direction: column; line-height: 1.05; font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
   .store small { font-size: 10px; font-weight: 500; letter-spacing: 0; }
   .link { font-size: 17px; font-weight: 500; display: inline-flex; gap: 4px; align-items: center; }
-  .drift-sec .link { color: var(--drift); }
+  .drift-sec .link { color: var(--d-blue); }
   .scout-sec .link { color: var(--flame); }
 
   /* Shield card visual */
@@ -332,9 +395,9 @@
 
   /* ---------- Swarm ---------- */
   @font-face { font-family: Anybody; src: url(assets/anybody.woff2) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
-  .swarm-sec { --sw-hot: #FF5733; --sw-ink: #171717; --sw-paper: #F4F1E8; --sw-soft: #AAA79F; background: var(--sw-ink); color: var(--sw-paper); padding: 150px 0 160px; }
-  .swarm-sec .eyebrow, .swarm-sec .card .label, .swarm-sec .link { color: var(--sw-hot); }
-  .swarm-sec .head p, .swarm-sec .card p { color: var(--sw-soft); }
+  .swarm-sec { --sw-hot: #FF5733; --sw-ink: #171717; --sw-paper: #F4F1E8; --sw-soft: #AAA79F; background: var(--sw-ink); color: var(--sw-paper); padding: 0 0 160px; }
+  .swarm-sec .card .label, .swarm-sec .link { color: var(--sw-hot); }
+  .swarm-sec .card p { color: var(--sw-soft); }
   .swarm-sec .card { background: #222221; border: 1px solid rgba(244,241,232,.06); }
   .swarm-sec :focus-visible { outline: 3px solid var(--sw-paper); outline-offset: 3px; }
   .sw-big { font-family: Anybody, "Arial Narrow", var(--sans); font-stretch: 60%; font-weight: 900; line-height: .9; letter-spacing: .012em; font-variant-numeric: tabular-nums; }
@@ -356,6 +419,8 @@
   .sw-view .d { font-size: 17px; }
   .sw-bars { display: flex; align-items: flex-end; gap: 2px; height: 130px; margin-top: 30px; border-bottom: 4px solid currentColor; }
   .sw-bars i { flex: 1; min-width: 0; background: currentColor; }
+  .motion-ready .sw-win .sw-bars i { transform: scaleY(0); transform-origin: bottom; transition: transform .7s var(--ease) calc(var(--i) * 9ms + .3s), height .6s var(--ease); }
+  .motion-ready .sw-win.in .sw-bars i { transform: none; }
   .sw-bars i.hot { background: var(--sw-hot); }
   .sw-bars i.now { background: var(--sw-paper); }
   .sw-bars i.off { opacity: .22; }
@@ -366,6 +431,7 @@
   .sw-table td { border-top: 1px solid #C93C1C; padding: 15px 0; text-align: right; }
   .sw-table td:first-child { text-align: left; }
   .sw-table td:first-child span { display: inline-block; width: 26px; }
+  .sw-table tbody tr { transition: transform .6s var(--ease); }
   .sw-table tr.me td { font-weight: 700; }
 
   .sw-eff { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; margin-top: 26px; }
@@ -374,6 +440,9 @@
   .sw-eff output { color: var(--sw-paper); font-weight: 700; }
   .sw-eff input { width: 100%; height: 28px; accent-color: var(--sw-hot); cursor: pointer; }
   .swarm-sec .pills span { background: rgba(244,241,232,.08); color: var(--sw-paper); }
+  .sw-pick span { animation: pick 8s infinite; }
+  .sw-pick span:nth-child(2) { animation-delay: 2s; } .sw-pick span:nth-child(3) { animation-delay: 4s; } .sw-pick span:nth-child(4) { animation-delay: 6s; }
+  @keyframes pick { 0%, 22% { background: var(--sw-hot); color: var(--sw-ink); } 27%, 95% { background: rgba(244,241,232,.08); color: var(--sw-paper); } }
   .sw-data { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; font-size: 15px; }
   .sw-data h4 { font-size: 13px; font-weight: 600; color: var(--sw-soft); margin-bottom: 8px; }
   .sw-data ul { list-style: none; }
@@ -385,7 +454,7 @@
   .btn-swarm:hover { background: #FF7355; }
   @media (min-width: 641px) and (max-width: 900px) { .swarm-sec .s2, .swarm-sec .s3 { grid-column: span 2; } }
   @media (max-width: 640px) {
-    .swarm-sec { padding: 110px 0 120px; }
+    .swarm-sec { padding-bottom: 120px; }
     .sw-live { grid-template-columns: 1fr; }
     .sw-win { margin-bottom: 70px; }
     .sw-bars { height: 90px; gap: 1px; }
@@ -395,7 +464,7 @@
     .icon-3d { width: min(26vw, 108px); }
     .icon-name { font-size: 14px; }
   }
-  @media (prefers-reduced-motion: reduce) { .sw-live { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .sw-live, .sw-table tbody tr, .motion-ready .sw-win .sw-bars i { transition: none; } }
 
   /* ---------- Studio ---------- */
   .studio { padding: 180px 0 140px; background: var(--bg); }
@@ -446,7 +515,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .motion-ready .rv { opacity: 1; transform: none; transition: none; }
-    .aurora span, .wave i, .scroll-cue::after, .live::before { animation: none; }
+    .aurora span, .scroll-cue::after, .live::before, .d-cloud, .fl div, .lapse img, .lapse::before, .sw-pick span { animation: none !important; }
+    .fl { transition: none; }
   }
 </style>
 </head>
@@ -478,7 +548,7 @@
     <p class="sub rv d2">An independent studio. We make a small number of apps for iPhone, Mac and Windows, and put real care into each one.</p>
     <div class="icons rv d3">
       <a class="icon-tile" href="#drift">
-        <div class="icon-3d" data-tilt><img src="assets/drift-icon.png" alt="Drift app icon"></div>
+        <div class="icon-3d" data-tilt><img src="assets/drift-icon-2.png" alt="Drift app icon"></div>
         <div class="icon-name">Drift <span class="chev">›</span></div>
       </a>
       <a class="icon-tile" href="#scoutpro">
@@ -494,20 +564,21 @@
   </section>
 
   <!-- DRIFT PHONE SCENE -->
-  <section class="pscene" id="drift" data-app="drift" data-nav="light" aria-label="Drift">
+  <section class="pscene" id="drift" data-app="drift" data-nav="light" data-dive="light" aria-label="Drift">
     <div class="ps-sticky">
       <div class="ps-cap">
-        <div class="eyebrow"><img src="assets/drift-icon.png" alt="">Drift</div>
+        <div class="eyebrow"><img src="assets/drift-icon-2.png" alt="">Drift</div>
         <div class="ps-lines">
           <div class="ps-line"><h2>Pick up your phone.</h2><p>This time, open Drift instead of the apps that eat your afternoon.</p></div>
-          <div class="ps-line"><h2>Earn it.<br>Then scroll.</h2><p>Every task you finish adds screen time. Your apps unlock once you've earned it.</p></div>
+          <div class="ps-line"><h2>Plan it.<br>Then unlock.</h2><p>Your apps start the day locked. Add two tasks and you get your first 30 minutes.</p></div>
         </div>
       </div>
       <div class="ps-after drift-after">
+        <div class="d-sun"></div><svg class="d-cloud" viewBox="0 0 140 70" aria-hidden="true"><path d="M26 66C8 66 4 42 24 39 24 20 50 12 61 27 70 6 104 10 106 35 130 32 138 66 114 66Z"/></svg><svg class="d-cloud" viewBox="0 0 140 70" aria-hidden="true"><path d="M26 66C8 66 4 42 24 39 24 20 50 12 61 27 70 6 104 10 106 35 130 32 138 66 114 66Z"/></svg>
         <div class="head">
-          <div class="eyebrow"><img src="assets/drift-icon.png" alt="">Drift</div>
-          <h2>Screen time you <em class="s">actually</em> earn.</h2>
-          <p>Drift locks the apps that pull you in, and they stay locked until you've finished something real. There's no "ignore limit" button to tap.</p>
+          <div class="eyebrow"><img src="assets/drift-icon-2.png" alt="">Drift</div>
+          <h2>Get your day <em class="s">done.</em></h2>
+          <p>Drift is a daily planner, focus timer and app blocker in one. Distracting apps stay locked while you work, and finished tasks buy you a break.</p>
         </div>
       </div>
       <div class="ps-phone" aria-hidden="true">
@@ -516,31 +587,29 @@
           <div class="ps-home ps-wall-drift"><div class="ps-status"></div><div class="ps-grid"></div><div class="ps-dock"></div></div>
           <div class="ps-tap"></div>
           <div class="ps-app drift">
-            <img class="ps-splash" src="assets/drift-icon.png" alt="">
+            <img class="ps-splash" src="assets/drift-icon-2.png" alt="">
             <div class="ps-ui dui">
+              <div class="sky"><div class="d-sun"></div><svg class="d-cloud" viewBox="0 0 140 70" aria-hidden="true"><path d="M26 66C8 66 4 42 24 39 24 20 50 12 61 27 70 6 104 10 106 35 130 32 138 66 114 66Z"/></svg><svg class="d-hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#8FCFAE" d="M0 50C70 5 130 15 200 48S330 62 400 20V121H0Z"/><path fill="#5DB887" d="M0 92C90 60 160 100 240 84S350 62 400 74V121H0Z"/></svg></div>
               <div class="ps-status"></div>
-              <div class="hd"><small>Tuesday</small><b>Good afternoon</b></div>
-              <div class="balc"><small>Screen time earned</small><div class="num">0:20</div><div class="bar"><i></i></div></div>
-              <div class="row"><span class="lab">3 apps locked</span><span>Goal 1:15</span></div>
-              <div class="tiles2">
-                <div class="t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></div>
-                <div class="t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></div>
-                <div class="t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3"/></svg></div>
+              <div class="logo d-num">DRIFT</div>
+              <div class="st st-a"><small>Apps locked</small><b>Plan your day</b><div class="prog"><i></i><i></i><span>0/2</span></div><div class="go">Unlock 30 minutes</div></div>
+              <div class="st st-b"><small>Available now</small><b class="d-num">0:00</b><div class="chips"><span><b>30m</b> earned</span><span><b>0m</b> used</span></div></div>
+              <div class="sheet">
+                <div class="sh"><b>Today</b><span>+ Add task</span></div>
+                <div class="tk"><div><b>Study for the biology exam</b><small>1h</small></div><span>Start</span></div>
+                <div class="tk"><div><b>Run two miles</b><small>30m</small></div><span>Start</span></div>
               </div>
-              <div class="tk done"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#0B140F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="tx">Morning run<small>Verified · photo</small></div><span class="m">+20m</span></div>
-              <div class="tk"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#0B140F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="tx">Read 20 pages<small>Follow-up question</small></div><span class="m">+25m</span></div>
-              <div class="tk"><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#0B140F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="tx">Finish chem notes<small>Photo proof</small></div><span class="m">+30m</span></div>
-              <div class="tabbar"><i></i><i></i><i></i><i></i></div>
+              <div class="tabbar"><span>Today</span><span>Friends</span><span>Profile</span></div>
             </div>
           </div>
-          <div class="ps-fill" style="background:#0B140F"></div>
+          <div class="ps-fill" style="background:var(--d-sky)"></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- DRIFT DETAILS -->
-  <section class="drift-sec" data-nav="dark">
+  <section class="drift-sec" data-nav="light">
     <div class="wrap">
       <div class="bento">
         <!-- Interactive demo -->
@@ -548,59 +617,52 @@
           <div class="demo" id="demo">
             <div class="demo-copy">
               <div class="label">Try it</div>
-              <h3>Finish the task.<br>Open the door.</h3>
-              <p>Tap below to run through how Drift works. You finish a task, Drift checks your proof, and your apps unlock.</p>
-              <button class="btn btn-drift" id="demoBtn">I finished my reading</button>
+              <h3>Do the work.<br>Take your break.</h3>
+              <p>Start a task and your apps lock while the timer runs. When you finish, Drift checks what you did. 30 minutes of work gets you 15 minutes of screen time.</p>
+              <button class="btn btn-drift" id="demoBtn">Start the task</button>
             </div>
-            <div class="demo-phone" aria-live="polite">
-              <div class="bal"><small>Screen time earned</small><b id="bal">0:00</b></div>
-              <div class="tiles">
-                <div class="tile"><div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Social</div><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-                <div class="tile"><div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Video</div><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-                <div class="tile"><div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9" fill="currentColor"/><circle cx="18" cy="13.5" r=".9" fill="currentColor"/></svg>Games</div><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+            <div class="demo-sky">
+              <svg class="stars" aria-hidden="true"><circle cx="0.0%" cy="0.0%" r="0.6" opacity="0.30"/><circle cx="61.8%" cy="48.7%" r="1.0" opacity="0.42"/><circle cx="23.6%" cy="97.4%" r="1.4" opacity="0.54"/><circle cx="85.4%" cy="46.1%" r="1.8" opacity="0.66"/><circle cx="47.2%" cy="94.8%" r="0.6" opacity="0.78"/><circle cx="9.0%" cy="43.5%" r="1.0" opacity="0.30"/><circle cx="70.8%" cy="92.2%" r="1.4" opacity="0.42"/><circle cx="32.6%" cy="63.9%" r="1.8" opacity="0.54"/><circle cx="94.4%" cy="12.6%" r="0.6" opacity="0.66"/><circle cx="56.2%" cy="61.3%" r="1.0" opacity="0.78"/><circle cx="18.0%" cy="10.0%" r="1.4" opacity="0.30"/><circle cx="79.8%" cy="58.7%" r="1.8" opacity="0.42"/><circle cx="41.6%" cy="7.4%" r="0.6" opacity="0.54"/><circle cx="3.4%" cy="56.1%" r="1.0" opacity="0.66"/><circle cx="65.2%" cy="27.8%" r="1.4" opacity="0.78"/><circle cx="27.0%" cy="76.5%" r="1.8" opacity="0.30"/><circle cx="88.8%" cy="25.2%" r="0.6" opacity="0.42"/><circle cx="50.6%" cy="73.9%" r="1.0" opacity="0.54"/><circle cx="12.4%" cy="22.6%" r="1.4" opacity="0.66"/><circle cx="74.2%" cy="71.3%" r="1.8" opacity="0.78"/><circle cx="36.0%" cy="20.0%" r="0.6" opacity="0.30"/><circle cx="97.8%" cy="91.7%" r="1.0" opacity="0.42"/><circle cx="59.6%" cy="40.4%" r="1.4" opacity="0.54"/><circle cx="21.4%" cy="89.1%" r="1.8" opacity="0.66"/><circle cx="83.2%" cy="37.8%" r="0.6" opacity="0.78"/><circle cx="45.0%" cy="86.5%" r="1.0" opacity="0.30"/><circle cx="6.8%" cy="35.2%" r="1.4" opacity="0.42"/><circle cx="68.6%" cy="83.9%" r="1.8" opacity="0.54"/><circle cx="30.4%" cy="55.6%" r="0.6" opacity="0.66"/><circle cx="92.2%" cy="4.3%" r="1.0" opacity="0.78"/><circle cx="54.0%" cy="53.0%" r="1.4" opacity="0.30"/><circle cx="15.8%" cy="1.7%" r="1.8" opacity="0.42"/><circle cx="77.6%" cy="50.4%" r="0.6" opacity="0.54"/><circle cx="39.4%" cy="99.1%" r="1.0" opacity="0.66"/></svg>
+              <div class="d-sun"></div><svg class="d-hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#8FCFAE" d="M0 50C70 5 130 15 200 48S330 62 400 20V121H0Z"/><path fill="#5DB887" d="M0 92C90 60 160 100 240 84S350 62 400 74V121H0Z"/></svg>
+              <h4 id="demoTitle">Study for the biology exam</h4>
+              <div class="ring">
+                <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" stroke="rgba(255,255,255,.18)"/><circle id="demoArc" cx="100" cy="100" r="88" stroke="#FFD23F" pathLength="1" stroke-dasharray="0 2"/></svg>
+                <div class="bead" id="demoBead"></div>
+                <div class="mid"><b class="d-num" id="bal">30:00</b><small id="demoSub">Ready when you are</small></div>
               </div>
-              <div class="task">
-                <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#0B140F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-                <div class="t">Read 20 pages of Gatsby<small>Photo proof · +25 min</small></div>
-              </div>
-              <div class="status" id="status">3 apps locked</div>
+              <div class="status" id="status" aria-live="polite">Apps locked</div>
             </div>
           </div>
         </div>
 
         <div class="card s3 rv">
-          <div class="label">AI verification</div>
-          <h3>We check the work. We don't just take your word for it.</h3>
-          <p>Drift asks a follow-up question someone faking it couldn't answer, and it can ask for a photo as proof.</p>
-          <div class="bubbles">
-            <div class="bub ai">Nice. What does the green light stand for at the end of chapter one?</div>
-            <div class="bub me">Gatsby's hope of getting Daisy back</div>
-            <div class="bub ai">Verified. +25 minutes earned.</div>
-          </div>
+          <div class="label">Record yourself</div>
+          <h3>It's harder to quit on camera.</h3>
+          <p>Prop up your phone and start. The whole session becomes a short timelapse, and it stays on your phone unless you share it.</p>
+          <div class="pic"><div class="lapse"><img src="assets/drift-timelapse.webp" width="640" height="1138" loading="lazy" alt="A Drift timelapse of someone studying at a desk, stamped with the time and the task"></div></div>
         </div>
 
         <div class="card s3 rv d1">
-          <div class="label">Siri &amp; Shortcuts</div>
-          <h3>Just ask.</h3>
-          <div class="quote">"Hey Siri, how much screen time do I have?"</div>
-          <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <p>Check your balance, add a task or start a focus session by voice. Siri can't unlock your apps, though. You still have to do the work.</p>
+          <div class="label">Friends</div>
+          <h3>Work is better when someone sees it.</h3>
+          <p>Post a timelapse to your friends. The more someone has earned today, the higher they float. Or make a pact, and you both stay locked until you've each finished a task.</p>
+          <div class="floaters" aria-hidden="true"><svg class="d-cloud" viewBox="0 0 140 70" aria-hidden="true"><path d="M26 66C8 66 4 42 24 39 24 20 50 12 61 27 70 6 104 10 106 35 130 32 138 66 114 66Z"/></svg><svg class="d-cloud" viewBox="0 0 140 70" aria-hidden="true"><path d="M26 66C8 66 4 42 24 39 24 20 50 12 61 27 70 6 104 10 106 35 130 32 138 66 114 66Z"/></svg><div class="d-sun"></div><svg class="d-hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#8FCFAE" d="M0 50C70 5 130 15 200 48S330 62 400 20V121H0Z"/><path fill="#5DB887" d="M0 92C90 60 160 100 240 84S350 62 400 74V121H0Z"/></svg><div class="fl" style="--x:18%;--h:170px;--c:#E0457B;--dl:0s"><div><i>MA</i><b>+75</b><span>maya</span></div></div><div class="fl" style="--x:41%;--h:105px;--c:#2450F0;--dl:-1.4s"><div><i>JO</i><b>+30</b><span>jonah</span></div></div><div class="fl" style="--x:63%;--h:30px;--c:#0E9F6E;--dl:-2.6s"><div><i>PR</i><span>priya_k</span></div></div><div class="fl" style="--x:80%;--h:72px;--c:#17A2C4;--dl:-3.5s"><div><i>SA</i><b>+15</b><span>sam</span></div></div></div>
         </div>
 
         <div class="card s2 rv">
-          <div class="label">System-level</div>
-          <h3>Force-quitting won't get you out.</h3>
-          <p>Drift uses Apple's own Screen Time APIs, so blocks keep working even when the app is closed.</p>
+          <div class="label">Proof</div>
+          <h3>Finished means finished.</h3>
+          <p>AI checks that the task got done, from your recording, a photo or a few words.</p>
         </div>
         <div class="card s2 rv d1">
-          <div class="label">Built in</div>
-          <h3>Calendar tasks and family accounts.</h3>
-          <p>Turn today's events into tasks, and let parents set up accounts for their kids.</p>
+          <div class="label">Real blocking</div>
+          <h3>iOS does the locking.</h3>
+          <p>Drift uses Apple's Screen Time, so apps stay blocked even when Drift is closed. iOS picks the exact moment, so it can be a little late.</p>
         </div>
         <div class="card s2 rv d2">
           <div class="label">Private</div>
-          <h3>No ads. No tracking.</h3>
-          <p>Your locations and contacts stay on your iPhone.</p>
+          <h3>No ads. No selling your data.</h3>
+          <p>To check a recording, Drift sends only a few still pictures, and we don't keep them.</p>
         </div>
 
         <div class="card s6 rv">
@@ -609,17 +671,17 @@
           <div class="plans">
             <div class="plan">
               <h4>Personal</h4>
-              <div class="big-price">$4.99<span>/month</span></div>
-              <p class="annual">Or $29.99/year · save 50%</p>
-              <p>For one person: app blocking, tasks, routines, protected hours and progress insights.</p>
-              <p class="plan-note">Choose monthly or yearly in the app.</p>
+              <div class="big-price">$0</div>
+              <p class="annual">Free right now</p>
+              <p>Unlimited tasks and blocked apps, recording, proof checks, blocked hours and friends.</p>
+              <p class="plan-note">No ads, and no card needed.</p>
             </div>
             <div class="plan">
               <h4>Family</h4>
               <div class="big-price">$7.99<span>/month</span></div>
               <p class="annual">Starting price for one child</p>
-              <p>Parents assign tasks, review proof and approve earned screen time across the family's devices.</p>
-              <p class="plan-note">Up to $19.99/month for five or more children.</p>
+              <p>Parents set tasks on their kids' iPhones and approve them before screen time unlocks.</p>
+              <p class="plan-note">Up to $19.99/month for five children.</p>
             </div>
           </div>
           <div class="pricing-cta">
@@ -627,7 +689,7 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.39-.92-2.38-3.68zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.51 2.69-1.28z"/></svg>
                 <span><small>Download on the</small>App Store</span>
               </a>
-              <a class="link" href="https://driftproductivity.com/#pricing" target="_blank" rel="noopener">Compare plans on Drift <span class="chev">›</span></a>
+              <a class="link" href="https://driftproductivity.com/#pricing" target="_blank" rel="noopener">See more on Drift's site <span class="chev">›</span></a>
           </div>
         </div>
       </div>
@@ -735,19 +797,53 @@
   </section>
 
   <!-- SWARM: a desktop app, so it gets a window instead of a phone scene -->
-  <section class="swarm-sec" id="swarm" data-nav="dark" aria-label="Swarm">
-    <div class="wrap">
-      <div class="head rv">
+  <!-- SWARM LAPTOP SCENE -->
+  <section class="pscene" id="swarm" data-app="swarm" data-nav="light" aria-label="Swarm">
+    <div class="ps-sticky">
+      <div class="ps-cap">
         <div class="eyebrow"><img src="assets/swarm-icon.png" alt="">Swarm</div>
-        <h2>Never build <em class="s">alone.</em></h2>
-        <p>Live sessions with friends for people who use Claude Code or ChatGPT's Codex. Everyone works on their own project, on the same clock. For Mac and Windows.</p>
+        <div class="ps-lines">
+          <div class="ps-line"><h2>Open your laptop.</h2><p>You're about to build something. Your friends are building too.</p></div>
+          <div class="ps-line"><h2>Black alone.<br>Orange together.</h2><p>Start a live session and everyone's on the same clock.</p></div>
+        </div>
       </div>
+      <div class="ps-phone ps-mac" aria-hidden="true">
+        <div class="ps-screen">
+          <div class="ps-island"></div>
+          <div class="ps-home ps-wall-swarm"><div class="mac-bar"><span><b>Finder</b>File &nbsp; Edit &nbsp; View</span><span>9:41 AM</span></div><div class="mac-dock"></div></div>
+          <div class="ps-tap"></div>
+          <div class="ps-app swarm">
+            <img class="ps-splash" src="assets/swarm-icon.png" alt="">
+            <div class="ps-ui swui">
+              <div class="solo"><small>Current session</small><div class="sw-big">1:23:05</div><small>76.1k tokens, efficiency 59</small><div class="sw-bars"></div></div>
+              <div class="live2">
+                <div><small>Time left</small><div class="sw-big">50:00</div><small class="place">3 of you are in</small><div class="sw-bars"></div></div>
+                <div class="race"><div class="me"><span>You</span><span>0</span></div><div><span>Maya</span><span>0</span></div><div><span>Ines</span><span>0</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="ps-fill" style="background:#FF5733"></div>
+        </div>
+      </div>
+      <div class="sw-rise" aria-hidden="true"></div>
+      <div class="ps-after swarm-after">
+        <div class="head">
+          <div class="eyebrow"><img src="assets/swarm-icon.png" alt="">Swarm</div>
+          <h2>Never build <em class="s">alone.</em></h2>
+          <p>Live sessions with friends for people who use Claude Code or ChatGPT's Codex. Everyone works on their own project, on the same clock. For Mac and Windows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- SWARM DETAILS -->
+  <section class="swarm-sec" data-nav="dark" aria-label="Swarm details">
+    <div class="wrap">
       <div class="sw-switch rv" role="group" aria-label="Show the app">
-        <button type="button" data-sw="solo" aria-pressed="true">On your own</button>
-        <button type="button" data-sw="live" aria-pressed="false">In a live session</button>
+        <button type="button" data-sw="solo" aria-pressed="false">On your own</button>
+        <button type="button" data-sw="live" aria-pressed="true">In a live session</button>
       </div>
-      <div class="sw-win rv" id="swWin">
+      <div class="sw-win is-live rv" id="swWin">
         <div class="sw-title" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="sw-views">
           <div class="sw-view sw-solo">
@@ -763,7 +859,7 @@
             <div>
               <div class="k">Time left</div>
               <div class="sw-big" id="swLeft">31:55</div>
-              <div class="d">You're 1st of 3</div>
+              <div class="d" id="swPlace">You're 1st of 3</div>
               <div class="sw-bars" id="swRace" aria-hidden="true"></div>
               <div class="sw-axis" aria-hidden="true"><span>Start</span><span>50 min</span></div>
             </div>
@@ -771,7 +867,7 @@
               <thead><tr><th scope="col">Maya's session</th><th scope="col">Tokens</th><th scope="col">Efficiency</th></tr></thead>
               <tbody>
                 <tr class="me"><td><span>1</span>You</td><td>30.2k</td><td>59</td></tr>
-                <tr><td><span>2</span>Maya</td><td>24.8k</td><td>55</td></tr>
+                <tr><td><span>2</span>Maya</td><td>29.6k</td><td>55</td></tr>
                 <tr><td><span>3</span>Ines</td><td>21.6k</td><td>71</td></tr>
               </tbody>
             </table>
@@ -796,7 +892,7 @@
           <div class="label">Challenges</div>
           <h3>Pick a friend who's online.</h3>
           <p>The clock starts for both of you when they accept. Rematch as often as you like.</p>
-          <div class="pills"><span>25 min</span><span>50 min</span><span>90 min</span><span>120 min</span></div>
+          <div class="pills sw-pick"><span>25 min</span><span>50 min</span><span>90 min</span><span>120 min</span></div>
         </div>
         <div class="card s3 rv">
           <div class="label">Private</div>
@@ -959,18 +1055,39 @@
     ['Books', 'book', '#FFB340', '#FF8A00'], ['Health', 'heart', '#FF8FA3', '#FF375F'], ['Calculator', 'calc', '#636366', '#2C2C2E'], ['Settings', 'gear', '#AEAEB2', '#636366']
   ];
   const DOCK = [['', 'phone', '#7DDB8D', '#30B350'], ['', 'chat', '#7DDB8D', '#34C759'], ['', 'globe', '#64D2FF', '#0A84FF'], ['', 'music', '#FF6F91', '#FF2D55']];
+  const MAC_DOCK = [['', 'files', '#64D2FF', '#0A84FF'], ['', 'globe', '#5AC8FA', '#007AFF'], ['', 'chat', '#7DDB8D', '#34C759'], ['', 'mail', '#64D2FF', '#0A84FF'], 'swarm', ['', 'cal', '#FF6961', '#FF3B30'], ['', 'notes', '#FFD24D', '#FFB800'], ['', 'music', '#FF6F91', '#FF2D55'], ['', 'gear', '#AEAEB2', '#636366']];
   const iconHTML = it => {
-    if (it === 'drift') return '<div class="ps-ic" data-app="drift"><div class="sq"><img src="assets/drift-icon.png" alt=""></div><span>Drift</span></div>';
+    if (it === 'swarm') return '<div class="ps-ic" data-app="swarm"><div class="sq"><img src="assets/swarm-icon.png" alt=""></div></div>';
+    if (it === 'drift') return '<div class="ps-ic" data-app="drift"><div class="sq"><img src="assets/drift-icon-2.png" alt=""></div><span>Drift</span></div>';
     if (it === 'scout') return '<div class="ps-ic" data-app="scout"><div class="sq"><img src="assets/ftcscoutpro-icon.png" alt=""></div><span>ScoutPro</span></div>';
     const [label, g, a, b] = it;
     return `<div class="ps-ic"><div class="sq" style="background:linear-gradient(160deg,${a},${b})"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${GLYPH[g]}</svg></div>${label ? `<span>${label}</span>` : ''}</div>`;
   };
+  const SCENE_SECONDS = 5;
+  // Drift and Swarm have more to show inside the app, so their extra seconds all go there.
+  const pace = (cur, seconds) => {
+    const t = cur * seconds, extra = seconds - SCENE_SECONDS, from = .44 * SCENE_SECONDS, len = .16 * SCENE_SECONDS;
+    if (t < from) return t / SCENE_SECONDS;
+    if (t < from + len + extra) return .44 + .16 * (t - from) / (len + extra);
+    return Math.min(1, (t - extra) / SCENE_SECONDS);
+  };
+  const two = n => String(n).padStart(2, '0');
+  const clock = secs => `${Math.floor(secs / 60)}:${two(Math.floor(secs % 60))}`;
   const lerp = (a, b, t) => a + (b - a) * t;
   const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   const scenes = [...document.querySelectorAll('.pscene')].map(el => {
-    el.querySelector('.ps-grid').innerHTML = HOME.map(iconHTML).join('');
-    el.querySelector('.ps-dock').innerHTML = DOCK.map(iconHTML).join('');
+    const mac = el.dataset.app === 'swarm';
+    if (mac) {
+      el.querySelector('.mac-dock').innerHTML = MAC_DOCK.map(iconHTML).join('');
+      el.querySelector('.sw-rise').innerHTML = '<i></i>'.repeat(26);
+      const day = i => 25 + 70 * Math.abs(Math.sin(i * 2.4) * Math.cos(i * 0.7));
+      el.querySelector('.solo .sw-bars').innerHTML = Array.from({ length: 48 }, (_, i) => i > 20 && i < 32 ? `<i class="${i > 27 ? 'hot' : ''}" style="height:${day(i)}%"></i>` : '<i class="off" style="height:4%"></i>').join('');
+      el.querySelector('.live2 .sw-bars').innerHTML = Array.from({ length: 30 }, (_, i) => `<i data-h="${day(i)}" class="off" style="height:4%"></i>`).join('');
+    } else {
+      el.querySelector('.ps-grid').innerHTML = HOME.map(iconHTML).join('');
+      el.querySelector('.ps-dock').innerHTML = DOCK.map(iconHTML).join('');
+    }
     el.querySelectorAll('.ps-status').forEach(s => s.innerHTML = STATUS);
     const q = s => el.querySelector(s);
     return {
@@ -978,8 +1095,11 @@
       phone: q('.ps-phone'), screen: q('.ps-screen'), home: q('.ps-home'), tapEl: q('.ps-tap'),
       appEl: q('.ps-app'), after: q('.ps-after'), splash: q('.ps-splash'), ui: q('.ps-ui'), island: q('.ps-island'), fill: q('.ps-fill'),
       sq: q(`.ps-ic[data-app="${el.dataset.app}"] .sq`),
-      bal: q('.dui .num'), barI: q('.dui .bar i'), lab: q('.dui .lab'), tasks: [...el.querySelectorAll('.dui .tk')],
-      m: null, mins: -1, cur: null, rendered: null, complete: false, compacted: false
+      mac, seconds: el.dataset.app === 'scout' ? SCENE_SECONDS : SCENE_SECONDS + 1.5,
+      bal: q('.dui .st-b .d-num'), count: q('.dui .prog span'),
+      rise: [...el.querySelectorAll('.sw-rise i')], left: q('.live2 .sw-big'), place: q('.place'),
+      racers: [...el.querySelectorAll('.race > div')], liveBars: [...el.querySelectorAll('.live2 .sw-bars i')],
+      m: null, cur: null, rendered: null, complete: false, compacted: false
     };
   });
 
@@ -987,11 +1107,12 @@
     sc.el.classList.remove('finished');
     sc.rendered = null;
     const vw = innerWidth, vh = innerHeight, mobile = vw < 820;
-    const sh = mobile ? Math.min(vh * 0.56, 620) : Math.min(vh * 0.76, 780);
-    const sw = sh * 1320 / 2868, bz = sw * 0.045, sr = sw * 0.15;
+    const macW = mobile ? Math.min(vw * 0.86, vh * 0.8) : Math.min(vw * 0.46, vh * 1.1, 860);
+    const sh = sc.mac ? macW / 1.6 : mobile ? Math.min(vh * 0.56, 620) : Math.min(vh * 0.76, 780);
+    const sw = sc.mac ? macW : sh * 1320 / 2868, bz = sw * (sc.mac ? 0.016 : 0.045), sr = sw * (sc.mac ? 0.018 : 0.15);
     const st = sc.phone.style;
     st.setProperty('--sw', sw + 'px'); st.setProperty('--sh', sh + 'px'); st.setProperty('--bz', bz + 'px');
-    st.setProperty('--sr', sr + 'px'); st.setProperty('--pr', (sr + bz) + 'px'); st.setProperty('--u', (sw / 22) + 'px');
+    st.setProperty('--sr', sr + 'px'); st.setProperty('--pr', (sr + bz) + 'px'); st.setProperty('--u', (sw / (sc.mac ? 60 : 22)) + 'px');
     st.transform = 'translate(-50%,-50%)';
     sc.home.style.transform = 'none';
     sc.sq.style.transform = 'none';
@@ -1002,7 +1123,7 @@
     sc.home.style.transformOrigin = `${(fx + fw / 2) * 100}% ${(fy + fh / 2) * 100}%`;
     const cs = sc.cap.style;
     if (mobile) { cs.left = '24px'; cs.right = '24px'; cs.top = (vh * 0.08 + 30) + 'px'; cs.width = 'auto'; cs.textAlign = 'center'; }
-    else { cs.left = Math.max(24, (vw - 1080) / 2 + 24) + 'px'; cs.right = 'auto'; cs.top = '50%'; cs.width = Math.min(470, vw * 0.4) + 'px'; cs.textAlign = 'left'; }
+    else { cs.left = Math.max(24, (vw - 1080) / 2 + 24) + 'px'; cs.right = 'auto'; cs.top = '50%'; cs.width = Math.min(470, vw * 0.4, sc.mac ? vw * 0.69 - sw / 2 - Math.max(24, (vw - 1080) / 2 + 24) - 32 : 470) + 'px'; cs.textAlign = 'left'; }
     sc.m = { vw, vh, mobile, sw, sh, sr, fx, fy, fw, fh, ir: i.width * 0.23 };
   };
 
@@ -1011,7 +1132,7 @@
     if (r.bottom < 0 || r.top > m.vh) return;
     if (sc.rendered === sc.cur) return;
     sc.rendered = sc.cur;
-    const p = clamp(sc.cur);
+    const p = pace(clamp(sc.cur), sc.seconds);
     sc.el._p = p;
     sc.el.classList.toggle('finished', p === 1);
 
@@ -1019,14 +1140,14 @@
     const tap = clamp((p - 0.05) / 0.10);
     const open = inOut(clamp((p - 0.17) / 0.14));
     const uiIn = clamp((p - 0.34) / 0.08);
-    const work = clamp((p - 0.44) / 0.18);
+    const work = clamp((p - 0.44) / 0.16);
     const zoom = clamp((p - 0.60) / 0.24);
     const ze = inOut(zoom);
     const fill = clamp((p - 0.74) / 0.10);
 
     // Phone pose: rises in, sits beside the copy, then leans toward you and dives in
     const baseX = m.mobile ? 0 : m.vw * 0.19;
-    const baseY = m.mobile ? m.vh * 0.13 : 0;
+    const baseY = m.mobile ? m.vh * (sc.mac ? 0.05 : 0.13) : 0;
     const x = baseX * (1 - ze);
     const y = baseY * (1 - ze) + (1 - enter) * m.vh * 0.3;
     const lean = Math.sin(Math.PI * ze);
@@ -1045,7 +1166,7 @@
 
     // Home screen zooms past as the app opens
     const homeO = 1 - clamp(open * 1.4);
-    sc.home.style.transform = `scale(${1 + open * 0.35})`;
+    sc.home.style.transform = `scale(${1 + open * (sc.mac ? 0.05 : 0.35)})`;
     sc.home.style.opacity = homeO;
     sc.home.style.visibility = homeO > 0 ? 'visible' : 'hidden';
 
@@ -1058,7 +1179,7 @@
       const rt = (m.sw - (m.fx + m.fw) * m.sw) * (1 - k), b = (m.sh - (m.fy + m.fh) * m.sh) * (1 - k);
       sc.appEl.style.clipPath = `inset(${t}px ${rt}px ${b}px ${l}px round ${lerp(m.ir, m.sr, k)}px)`;
     }
-    const size = lerp(m.fw * m.sw, m.sw * 0.3, open);
+    const size = lerp(m.fw * m.sw, m.sw * (sc.mac ? 0.12 : 0.3), open);
     const cx = lerp((m.fx + m.fw / 2) * m.sw, m.sw / 2, open);
     const cy = lerp((m.fy + m.fh / 2) * m.sh, m.sh / 2, open);
     const sp = sc.splash.style;
@@ -1069,18 +1190,36 @@
     sp.opacity = 1 - uiIn;
     sc.ui.style.opacity = uiIn;
 
-    // Drift: tasks check off and screen time adds up
+    // Drift: two tasks go in, the button is tapped, and the sun comes up
     if (sc.app === 'drift') {
-      const mins = 20 + Math.round(25 * clamp((work - 0.15) / 0.3) + 30 * clamp((work - 0.6) / 0.3));
-      sc.tasks[1].classList.toggle('done', work >= 0.15);
-      sc.tasks[2].classList.toggle('done', work >= 0.6);
-      if (mins !== sc.mins) {
-        sc.mins = mins;
-        sc.bal.textContent = `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, '0')}`;
-        sc.barI.style.width = (mins / 75 * 100) + '%';
-        sc.ui.classList.toggle('open', mins >= 45);
-        sc.lab.textContent = mins >= 45 ? 'Apps unlocked' : '3 apps locked';
-      }
+      const day = inOut(clamp((work - 0.5) / 0.35)), added = (work > 0.06) + (work > 0.24);
+      sc.ui.classList.toggle('t1', added > 0);
+      sc.ui.classList.toggle('t2', added > 1);
+      sc.ui.classList.toggle('tap', work > 0.42 && work < 0.52);
+      sc.ui.style.setProperty('--day', day);
+      sc.count.textContent = `${added}/2`;
+      sc.bal.textContent = clock(1800 * day);
+    }
+
+    // Swarm: the session goes live, then everyone races
+    if (sc.mac) {
+      const race = clamp((work - 0.36) / 0.6);
+      sc.ui.style.setProperty('--live', inOut(clamp((work - 0.1) / 0.3)));
+      sc.left.textContent = clock(3000 - 1085 * race);
+      const now = race * sc.liveBars.length * 0.42;
+      sc.liveBars.forEach((b, i) => {
+        b.classList.toggle('off', i >= now);
+        b.style.height = (i < now ? Math.max(4, b.dataset.h * clamp(now - i)) : 4) + '%';
+      });
+      const totals = [30.2 * Math.pow(race, 1.6), 24.8 * Math.pow(race, 0.8), 21.6 * race];
+      sc.racers.forEach((row, i) => {
+        const rank = totals.filter((t, j) => t > totals[i] || (t === totals[i] && j < i)).length;
+        row.style.transform = `translateY(${rank * 100}%)`;
+        row.lastElementChild.textContent = totals[i] ? totals[i].toFixed(1) + 'k' : '0';
+        if (!i) sc.place.textContent = race ? `You're ${['1st', '2nd', '3rd'][rank]} of 3` : '3 of you are in';
+      });
+      const up = clamp((p - 0.72) / 0.14) * 1.7;
+      sc.rise.forEach((b, i) => { b.style.transform = `scaleY(${ease(clamp(up - 0.7 * Math.abs(Math.sin(i * 2.4))))})`; });
     }
 
     sc.island.style.opacity = 1 - clamp(zoom * 2.5);
@@ -1104,11 +1243,10 @@
   scenes.forEach(measure);
   addEventListener('resize', () => scenes.forEach(measure));
 
-  /* A small deliberate scroll starts a five-second sequence: tap, app launch,
+  /* A small deliberate scroll starts a sequence of five seconds or so: tap, app launch,
      working UI, then the full phone tilt/zoom. Scroll position never skips a
      phase. Keep this user-triggered sequence visible even when decorative
      effects are reduced; do not turn it into a jump cut. */
-  const SCENE_SECONDS = 5;
   const START_SCROLL = 0.14; // viewport heights past the scene entrance
   const RESET_SCROLL = 0.04;
   let sceneHold = null;
@@ -1173,7 +1311,7 @@
     if (sc.cur === null) sc.cur = clamp(distance, -1, 0);
     const target = sc.complete ? 1 : clamp(distance, -1, 0);
     const d = target - sc.cur;
-    const speed = sc.complete && sc.cur >= 0 ? 1 / SCENE_SECONDS : 1.5;
+    const speed = sc.complete && sc.cur >= 0 ? 1 / sc.seconds : 1.5;
     const step = speed * dt;
     sc.cur = Math.abs(d) <= step ? target : sc.cur + Math.sign(d) * step;
 
@@ -1205,7 +1343,7 @@
     // nav theme
     for (const s of navSections) {
       const r = s.getBoundingClientRect();
-      if (r.top <= 26 && r.bottom > 26) { nav.classList.toggle('dark', s.dataset.nav === 'dark' || s._p > 0.78); break; }
+      if (r.top <= 26 && r.bottom > 26) { nav.classList.toggle('dark', s.dataset.nav === 'dark' || (s._p > 0.78 && s.dataset.dive !== 'light')); break; }
     }
 
     // ScoutPro fan
@@ -1274,26 +1412,45 @@
     });
   }
 
-  /* Swarm window: turns orange once on its own, then follows the switch */
+  /* Swarm window: a live race, with a switch to the solo view */
   const swWin = document.getElementById('swWin');
   const swButtons = [...document.querySelectorAll('[data-sw]')];
   const swShow = view => {
     swWin.classList.toggle('is-live', view === 'live');
     swButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sw === view)));
   };
-  let swTouched = false, swSeconds = 0, swTimer = 0;
-  swButtons.forEach(b => b.addEventListener('click', () => { swTouched = true; swShow(b.dataset.sw); }));
+  let swSeconds = 0, swTimer = 0;
+  swButtons.forEach(b => b.addEventListener('click', () => swShow(b.dataset.sw)));
   const swBars = (id, count, bar) => {
     document.getElementById(id).innerHTML = Array.from({ length: count }, (_, i) => {
       const [cls, h] = bar(i, 55 + 45 * Math.abs(Math.sin(i * 2.4) * Math.cos(i * 0.7)));
-      return `<i class="${cls}" style="height:${h}%"></i>`;
+      return `<i class="${cls}" style="--i:${i};height:${h}%"></i>`;
     }).join('');
   };
   swBars('swDay', 96, (i, h) => i >= 42 && i < 54 ? ['', h] : i >= 57 && i < 63 ? ['hot', h] : ['off', 3]);
   swBars('swRace', 50, (i, h) => i < 18 ? ['', h * 0.6] : i === 18 ? ['now', 100] : ['off', 3]);
-  const two = n => String(n).padStart(2, '0');
+  const swRows = [...document.querySelectorAll('.sw-table tbody tr')];
+  const swTokens = [30.2, 29.6, 21.6], swOrder = [0, 1, 2];
+  const swNow = document.querySelector('#swRace .now');
+  // Made-up bursts of work, so the lead changes hands every few seconds.
+  const swRace = () => {
+    const turn = Math.floor(swSeconds / 6) % 2;
+    swTokens[0] += turn ? 0.3 : 0;
+    swTokens[1] += turn ? 0 : 0.3;
+    swTokens[2] += swSeconds % 3 ? 0 : 0.2;
+    swOrder.sort((a, b) => swTokens[b] - swTokens[a]);
+    swRows.forEach((row, i) => {
+      const rank = swOrder.indexOf(i);
+      row.style.transform = `translateY(${swRows[0].offsetHeight * (rank - i)}px)`;
+      row.cells[0].firstElementChild.textContent = rank + 1;
+      row.cells[1].textContent = swTokens[i].toFixed(1) + 'k';
+    });
+    document.getElementById('swPlace').textContent = `You're ${['1st', '2nd', '3rd'][swOrder.indexOf(0)]} of 3`;
+    swNow.style.height = 45 + 50 * Math.abs(Math.sin(swSeconds * 1.3)) + '%';
+  };
   const swTick = () => {
     swSeconds++;
+    if (!reduce) swRace();
     const up = 4985 + swSeconds, left = Math.max(0, 1915 - swSeconds);
     document.getElementById('swSolo').textContent = `${Math.floor(up / 3600)}:${two(Math.floor(up / 60) % 60)}:${two(up % 60)}`;
     document.getElementById('swLeft').textContent = `${two(Math.floor(left / 60))}:${two(left % 60)}`;
@@ -1302,7 +1459,6 @@
     clearInterval(swTimer);
     if (!e.isIntersecting) return;
     swTimer = setInterval(swTick, 1000);
-    if (!swTouched) setTimeout(() => { if (!swTouched) { swTouched = true; swShow('live'); } }, 1600);
   }, { threshold: .5 }).observe(swWin);
 
   /* Same formula as the app: 50 is your usual, twice as good is 67 */
@@ -1312,44 +1468,68 @@
     document.getElementById('swLinesOut').textContent = n;
     document.getElementById('swScore').textContent = Math.round(100 * n / (n + 25));
   };
-  swLines.addEventListener('input', swScore);
+  let swSwept = reduce;
+  swLines.addEventListener('input', () => { swSwept = true; swScore(); });
   swScore();
+  // Slides once by itself to show the score responding, until someone takes over.
+  new IntersectionObserver(([e], ob) => {
+    if (!e.isIntersecting) return;
+    ob.disconnect();
+    const t0 = performance.now() + 500;
+    const sweep = now => {
+      if (swSwept) return;
+      const k = clamp((now - t0) / 3200);
+      swLines.value = Math.round(25 + 95 * Math.sin(Math.PI * inOut(k)));
+      swScore();
+      if (k < 1) requestAnimationFrame(sweep);
+    };
+    setTimeout(() => requestAnimationFrame(sweep), 500);
+  }, { threshold: .8 }).observe(swLines);
 
-  /* Drift demo */
-  const demo = document.getElementById('demo');
-  const btn = document.getElementById('demoBtn');
-  const bal = document.getElementById('bal');
-  const status = document.getElementById('status');
-  let state = 'locked';
+  /* Drift demo: a 30 minute session in a few seconds */
+  const $ = id => document.getElementById(id);
+  const demo = $('demo'), btn = $('demoBtn'), bal = $('bal'), status = $('status');
+  const setRing = k => {
+    $('demoArc').setAttribute('stroke-dasharray', `${k} 2`);
+    $('demoBead').style.transform = `rotate(${k * 360}deg)`;
+  };
+  const play = (ms, step, done) => {
+    const t0 = performance.now();
+    const run = now => {
+      const k = clamp((now - t0) / ms);
+      step(k);
+      if (k < 1) requestAnimationFrame(run); else if (done) done();
+    };
+    requestAnimationFrame(run);
+  };
+  const demoText = (title, sub, time, stat) => {
+    $('demoTitle').textContent = title; $('demoSub').textContent = sub; bal.textContent = time; status.textContent = stat;
+  };
   btn.addEventListener('click', () => {
-    if (state === 'locked') {
-      state = 'checking';
-      btn.disabled = true;
+    if (demo.classList.contains('won')) {
+      demo.classList.remove('won');
+      setRing(0);
+      demoText('Study for the biology exam', 'Ready when you are', '30:00', 'Apps locked');
+      btn.textContent = 'Start the task';
+      btn.className = 'btn btn-drift';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Working…';
+    $('demoSub').textContent = 'Left to go';
+    play(reduce ? 300 : 3200, k => { setRing(k); bal.textContent = clock(1800 * (1 - k)); }, () => {
       btn.textContent = 'Checking…';
-      status.innerHTML = '<span class="spin"></span>Checking your photo proof';
+      $('demoSub').textContent = 'Done';
+      status.innerHTML = '<span class="spin"></span>Checking what you did';
       setTimeout(() => {
-        state = 'won';
         demo.classList.add('won');
-        status.textContent = 'Verified · apps unlocked';
-        const t0 = performance.now();
-        const run = now => {
-          const k = ease(clamp((now - t0) / 1100));
-          bal.textContent = `0:${String(Math.round(25 * k)).padStart(2, '0')}`;
-          if (k < 1) requestAnimationFrame(run);
-        };
-        requestAnimationFrame(run);
+        demoText('Nice work', 'Available now', '0:00', 'Apps unlocked');
+        play(reduce ? 1 : 1100, k => { bal.textContent = clock(900 * ease(k)); });
         btn.disabled = false;
         btn.textContent = 'Reset demo';
         btn.className = 'btn btn-ghost';
-      }, reduce ? 300 : 1500);
-    } else if (state === 'won') {
-      state = 'locked';
-      demo.classList.remove('won');
-      bal.textContent = '0:00';
-      status.textContent = '3 apps locked';
-      btn.textContent = 'I finished my reading';
-      btn.className = 'btn btn-drift';
-    }
+      }, reduce ? 300 : 1300);
+    });
   });
 })();
 </script>

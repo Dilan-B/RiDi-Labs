@@ -20,3 +20,10 @@ Copied from the SwarmParty repository.
 
 - `swarm-icon.png`: the app icon, resized to 512 px.
 - `anybody.woff2`: Swarm's display font, used for its clock and score. SIL Open Font License, in `anybody-LICENSE.txt`.
+
+## Drift assets
+
+Copied from the Drift 2.0 relaunch.
+
+- `drift-icon-2.png`: the 2.0 app icon, resized to 512 px. It has a new file name so browsers don't show the old icon from cache.
+- `drift-timelapse.webp`: the timelapse picture from the app's screenshots, cropped to the video.
